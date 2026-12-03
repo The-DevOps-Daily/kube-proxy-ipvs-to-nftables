@@ -12,8 +12,8 @@ Records, before and after each switch:
   leftovers  rules and objects each mode leaves on the worker (kube-ipvs0, IPVS, ipsets,
              iptables KUBE-* rules, the nftables kube-proxy table)
 During each switch:
-  hold       one keep-alive connection through a ClusterIP, a request every 200 ms
-  fresh      a new connection every 200 ms through the same ClusterIP
+  hold       one keep-alive connection through a ClusterIP, a request 200 ms after the last one finished
+  fresh      a new connection 200 ms after the last attempt finished, same ClusterIP
 """
 import argparse
 import json

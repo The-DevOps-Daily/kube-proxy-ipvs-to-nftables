@@ -26,9 +26,9 @@ Rate errors, ipvs at 10,000: {'context deadline exceeded (Client.Timeout exceede
 
 Endpoints = an existing Service gets its 3 endpoints (one change). New Service = EndpointSlice then Service (two changes). Sentinel = a new Service created right after the bulk add.
 
-"empty Service programmed first" counts the endpoints trials in which an early dial was refused by the no-endpoints rule, i.e. the empty Service was already programmed when the endpoints were added.
+"trials with a refused dial" counts the endpoints trials in which a dial was refused by the no-endpoints rule, a sign (not proof) that the empty Service was programmed before its endpoints were added.
 
-| Mode | Services | endpoints idle: p50 ms | p90 ms | max ms | failed | empty Service programmed first | endpoints during churn: p50 ms | max ms | failed | new Service p50 ms | max ms | failed | sentinel ms | API write p50 ms |
+| Mode | Services | endpoints idle: p50 ms | p90 ms | max ms | failed | trials with a refused dial | endpoints during churn: p50 ms | max ms | failed | new Service p50 ms | max ms | failed | sentinel ms | API write p50 ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | iptables | 1,000 | 134 | 165 | 180 | 0/30 | 30/30 | 859 | 1,444 | 0/18 | 1,304 | 1,596 | 0/10 | 1,305 / 973 | 15.5 |
 | iptables | 5,000 | 1,215 | 2,415 | 2,680 | 0/30 | 29/30 | 1,578 | 2,744 | 0/16 | 2,713 | 4,619 | 0/10 | 2,305 / 2,077 | 16.4 |

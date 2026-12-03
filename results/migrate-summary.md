@@ -1,6 +1,6 @@
 # Migration runs
 
-Times are seconds after the ConfigMap edit and `kubectl rollout restart ds/kube-proxy`. Two probes ran through one ClusterIP from 20 s before to 280 s after: `hold` is one keep-alive connection with a request every 200 ms (5 s timeout), `fresh` a new connection every 200 ms (1 s dial timeout). `first sync done` is the new worker kube-proxy's `kubeproxy_sync_proxy_rules_last_timestamp_seconds` the first time it was set.
+Times are seconds after the ConfigMap edit and `kubectl rollout restart ds/kube-proxy`. Two probes ran through one ClusterIP from 20 s before to 280 s after: `hold` is one keep-alive connection with a request 200 ms after the previous one finished (5 s timeout), `fresh` a new connection 200 ms after the previous attempt finished (1 s dial timeout). `first sync done` is the new worker kube-proxy's `kubeproxy_sync_proxy_rules_last_timestamp_seconds` the first time it was set.
 
 ## ipvs -> nftables -> ipvs, 10,000 Services
 

@@ -178,7 +178,7 @@ def main():
             row["churn_patches_per_s_per_round"] = [round(r["churn"]["patches"] / r["churn"]["seconds"], 1) for r in recs]
             # The endpoints trial assumes the empty Service was programmed before the endpoints were added.
             # An early dial refused by the no-endpoints REJECT rule shows it was (ICMP rate limiting keeps that
-            # count small); no refused dial means it probably was not.
+            # count small). A refusal is a sign it was; none suggests, but does not prove, that it was not.
             row["program_precondition_seen"] = sum(1 for r in recs for t in r["program"] if t["ok"] and t["refused"] > 0)
             row["churn_sync_p50_ms_per_round"] = [round(1000 * x, 1) if x is not None else None for x in p50s]
             row["churn_sync_p95_ms_per_round"] = [round(1000 * x, 1) if x is not None else None for x in p95s]
@@ -210,9 +210,9 @@ def main():
     print("\n## Control plane: time from the API write until the ClusterIP answers\n")
     print("Endpoints = an existing Service gets its 3 endpoints (one change). New Service = EndpointSlice then Service "
           "(two changes). Sentinel = a new Service created right after the bulk add.\n")
-    print("\"empty Service programmed first\" counts the endpoints trials in which an early dial was refused by the "
-          "no-endpoints rule, i.e. the empty Service was already programmed when the endpoints were added.\n")
-    print("| Mode | Services | endpoints idle: p50 ms | p90 ms | max ms | failed | empty Service programmed first | endpoints during churn: p50 ms | max ms | failed | new Service p50 ms | max ms | failed | sentinel ms | API write p50 ms |")
+    print("\"trials with a refused dial\" counts the endpoints trials in which a dial was refused by the "
+          "no-endpoints rule, a sign (not proof) that the empty Service was programmed before its endpoints were added.\n")
+    print("| Mode | Services | endpoints idle: p50 ms | p90 ms | max ms | failed | trials with a refused dial | endpoints during churn: p50 ms | max ms | failed | new Service p50 ms | max ms | failed | sentinel ms | API write p50 ms |")
     print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for r in summary["rows"]:
         print(f"| {r['mode']} | {r['services']:,} | {f(r['program_p50_ms'])} | {f(r['program_p90_ms'])} | {f(r['program_max_ms'])} | "
