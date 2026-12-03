@@ -1,0 +1,1157 @@
+{
+ "from": "iptables",
+ "to": "nftables",
+ "services": 10000,
+ "before": {
+  "behaviour": {
+   "affinity_clientip_distinct_backends": 1,
+   "affinity_errors": 0,
+   "no_affinity_distinct_backends": 3,
+   "no_affinity_errors": 0,
+   "nodeport_local_worker": "200",
+   "nodeport_local_controlplane": "000",
+   "nodeport_cluster_worker": "200",
+   "nodeport_cluster_controlplane": "200",
+   "nodeport_cluster_localhost_in_worker": "200"
+  },
+  "leftovers": {
+   "iptables_save_lines": 150196,
+   "iptables_rules": 110122,
+   "iptables_kube_rules": 110112,
+   "nft_table_lines": 0,
+   "nft_chains": 0,
+   "nft_rules": null,
+   "ipvs_virtual_servers": 0,
+   "ipvs_real_servers": 0,
+   "ipset_entries": 0,
+   "kube_ipvs0_addresses": 0,
+   "kube_ipvs0_link": false,
+   "ipsets": []
+  }
+ },
+ "switch": {
+  "rollout_seconds": 3.085636495,
+  "hold": {
+   "errors": 0,
+   "first_error_s": null,
+   "last_error_s": null,
+   "error_kinds": [],
+   "ok": 595,
+   "connections": 1
+  },
+  "fresh": {
+   "errors": 79,
+   "first_error_s": 6.325,
+   "last_error_s": 99.093,
+   "error_kinds": [
+    "i/o timeout",
+    "network is unreachable"
+   ],
+   "ok": 129,
+   "connections": 129
+  },
+  "raw": {
+   "to": "nftables",
+   "t_switch_ns": 1796317718639912210,
+   "rollout_seconds": 3.085636495,
+   "hold": [
+    {
+     "event": "connected",
+     "local": "10.244.1.2:53516",
+     "n": 1,
+     "ns": 1796317698867466885,
+     "t_rel_s": -19.772
+    },
+    {
+     "connections": 1,
+     "event": "end",
+     "ns": 1796317818906647953,
+     "ok": 595,
+     "t_rel_s": 100.267
+    }
+   ],
+   "fresh": [
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317724964608835,
+     "t_rel_s": 6.325
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317726165917914,
+     "t_rel_s": 7.526
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317727367202418,
+     "t_rel_s": 8.727
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317728568914695,
+     "t_rel_s": 9.929
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317729769921192,
+     "t_rel_s": 11.13
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317730970807522,
+     "t_rel_s": 12.331
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317732171769778,
+     "t_rel_s": 13.532
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317733375612343,
+     "t_rel_s": 14.736
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317734576614825,
+     "t_rel_s": 15.937
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317735778219336,
+     "t_rel_s": 17.138
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317736978958048,
+     "t_rel_s": 18.339
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317738179929968,
+     "t_rel_s": 19.54
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317739393361802,
+     "t_rel_s": 20.753
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317740594095942,
+     "t_rel_s": 21.954
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317741795117335,
+     "t_rel_s": 23.155
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317742998638919,
+     "t_rel_s": 24.359
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317744200305577,
+     "t_rel_s": 25.56
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317745400931905,
+     "t_rel_s": 26.761
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317746602445773,
+     "t_rel_s": 27.963
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317747803285993,
+     "t_rel_s": 29.163
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317749018899032,
+     "t_rel_s": 30.379
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317750219871210,
+     "t_rel_s": 31.58
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317751421106747,
+     "t_rel_s": 32.781
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317752622119752,
+     "t_rel_s": 33.982
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317753823462188,
+     "t_rel_s": 35.184
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317755026266484,
+     "t_rel_s": 36.386
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317756227238788,
+     "t_rel_s": 37.587
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317757428203420,
+     "t_rel_s": 38.788
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317758629187474,
+     "t_rel_s": 39.989
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317759829831309,
+     "t_rel_s": 41.19
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317761030686991,
+     "t_rel_s": 42.391
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317762231830569,
+     "t_rel_s": 43.592
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317763433146665,
+     "t_rel_s": 44.793
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317764634191060,
+     "t_rel_s": 45.994
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317765835297178,
+     "t_rel_s": 47.195
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317767037507474,
+     "t_rel_s": 48.398
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317768238386508,
+     "t_rel_s": 49.598
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317769439453558,
+     "t_rel_s": 50.8
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317770640906077,
+     "t_rel_s": 52.001
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317771841661203,
+     "t_rel_s": 53.202
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317773042868525,
+     "t_rel_s": 54.403
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317774244057381,
+     "t_rel_s": 55.604
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317775445148520,
+     "t_rel_s": 56.805
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317776646677385,
+     "t_rel_s": 58.007
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317777855879299,
+     "t_rel_s": 59.216
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317779058538508,
+     "t_rel_s": 60.419
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317780259542172,
+     "t_rel_s": 61.62
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317781460599066,
+     "t_rel_s": 62.821
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317782661790192,
+     "t_rel_s": 64.022
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317783862955783,
+     "t_rel_s": 65.223
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317785063992999,
+     "t_rel_s": 66.424
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317786265773387,
+     "t_rel_s": 67.626
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317787466666371,
+     "t_rel_s": 68.827
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317788667225254,
+     "t_rel_s": 70.027
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317789870783561,
+     "t_rel_s": 71.231
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317791071707784,
+     "t_rel_s": 72.432
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317792272794427,
+     "t_rel_s": 73.633
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317793473795661,
+     "t_rel_s": 74.834
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317794674776933,
+     "t_rel_s": 76.035
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317795875535860,
+     "t_rel_s": 77.236
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317797076270802,
+     "t_rel_s": 78.436
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317798277126103,
+     "t_rel_s": 79.637
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317799478122030,
+     "t_rel_s": 80.838
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317800682316831,
+     "t_rel_s": 82.042
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317801883158881,
+     "t_rel_s": 83.243
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317803090619365,
+     "t_rel_s": 84.451
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317804291756401,
+     "t_rel_s": 85.652
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317805493171000,
+     "t_rel_s": 86.853
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317806694847568,
+     "t_rel_s": 88.055
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317807897217147,
+     "t_rel_s": 89.257
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317809101042278,
+     "t_rel_s": 90.461
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317810302165124,
+     "t_rel_s": 91.662
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317811503177567,
+     "t_rel_s": 92.863
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317812704232034,
+     "t_rel_s": 94.064
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317813905643527,
+     "t_rel_s": 95.266
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317815107266630,
+     "t_rel_s": 96.467
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: connect: network is unreachable",
+     "event": "dial_error",
+     "ns": 1796317816324341209,
+     "t_rel_s": 97.684
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317816529632581,
+     "t_rel_s": 97.89
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796317817733325755,
+     "t_rel_s": 99.093
+    },
+    {
+     "connections": 129,
+     "event": "end",
+     "ns": 1796317818935127063,
+     "ok": 129,
+     "t_rel_s": 100.295
+    }
+   ]
+  }
+ },
+ "after_switch": {
+  "behaviour": {
+   "affinity_clientip_distinct_backends": 0,
+   "affinity_errors": 60,
+   "no_affinity_distinct_backends": 3,
+   "no_affinity_errors": 25,
+   "nodeport_local_worker": "200",
+   "nodeport_local_controlplane": "000",
+   "nodeport_cluster_worker": "200",
+   "nodeport_cluster_controlplane": "200",
+   "nodeport_cluster_localhost_in_worker": "000"
+  },
+  "leftovers": {
+   "iptables_save_lines": 45,
+   "iptables_rules": 13,
+   "iptables_kube_rules": 3,
+   "nft_table_lines": 55229,
+   "nft_chains": 10029,
+   "nft_rules": 10046,
+   "nft_set_map_elements": 20027,
+   "ipvs_virtual_servers": 0,
+   "ipvs_real_servers": 0,
+   "ipset_entries": 0,
+   "kube_ipvs0_addresses": 0,
+   "kube_ipvs0_link": false,
+   "ipsets": []
+  }
+ },
+ "rollback": {
+  "rollout_seconds": 4.837655004,
+  "hold": {
+   "errors": 0,
+   "first_error_s": null,
+   "last_error_s": null,
+   "error_kinds": [],
+   "ok": 595,
+   "connections": 1
+  },
+  "fresh": {
+   "errors": 82,
+   "first_error_s": 2.938,
+   "last_error_s": 99.307,
+   "error_kinds": [
+    "i/o timeout",
+    "network is unreachable"
+   ],
+   "ok": 113,
+   "connections": 113
+  },
+  "raw": {
+   "to": "iptables",
+   "t_switch_ns": 1796318038047920488,
+   "rollout_seconds": 4.837655004,
+   "hold": [
+    {
+     "event": "connected",
+     "local": "10.244.1.2:44210",
+     "n": 1,
+     "ns": 1796318018215405467,
+     "t_rel_s": -19.833
+    },
+    {
+     "connections": 1,
+     "event": "end",
+     "ns": 1796318138309902269,
+     "ok": 595,
+     "t_rel_s": 100.262
+    }
+   ],
+   "fresh": [
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318040985652163,
+     "t_rel_s": 2.938
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318042187511349,
+     "t_rel_s": 4.14
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318043388986389,
+     "t_rel_s": 5.341
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318044590305659,
+     "t_rel_s": 6.542
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318045791098103,
+     "t_rel_s": 7.743
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318047010130265,
+     "t_rel_s": 8.962
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318048213295141,
+     "t_rel_s": 10.165
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: connect: network is unreachable",
+     "event": "dial_error",
+     "ns": 1796318049414878808,
+     "t_rel_s": 11.367
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318049620146837,
+     "t_rel_s": 11.572
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318050821804895,
+     "t_rel_s": 12.774
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318052022903889,
+     "t_rel_s": 13.975
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318053224140463,
+     "t_rel_s": 15.176
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318054425112380,
+     "t_rel_s": 16.377
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318055626305953,
+     "t_rel_s": 17.578
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318056827776217,
+     "t_rel_s": 18.78
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318058030348660,
+     "t_rel_s": 19.982
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318059231599308,
+     "t_rel_s": 21.184
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318060432958470,
+     "t_rel_s": 22.385
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318061633770114,
+     "t_rel_s": 23.586
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318062835164681,
+     "t_rel_s": 24.787
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318064037048450,
+     "t_rel_s": 25.989
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318065237722422,
+     "t_rel_s": 27.19
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318066438502145,
+     "t_rel_s": 28.391
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318067639735666,
+     "t_rel_s": 29.592
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318068840663564,
+     "t_rel_s": 30.793
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318070041850278,
+     "t_rel_s": 31.994
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318071242777620,
+     "t_rel_s": 33.195
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318072444407951,
+     "t_rel_s": 34.396
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318073651414501,
+     "t_rel_s": 35.603
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318074852298866,
+     "t_rel_s": 36.804
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318076053822690,
+     "t_rel_s": 38.006
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318077254794178,
+     "t_rel_s": 39.207
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318078457047312,
+     "t_rel_s": 40.409
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318079658253674,
+     "t_rel_s": 41.61
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318080859084538,
+     "t_rel_s": 42.811
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318082060197381,
+     "t_rel_s": 44.012
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318083261895662,
+     "t_rel_s": 45.214
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318084462951883,
+     "t_rel_s": 46.415
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318085663748154,
+     "t_rel_s": 47.616
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318086864647018,
+     "t_rel_s": 48.817
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318088065475995,
+     "t_rel_s": 50.018
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318089266451949,
+     "t_rel_s": 51.219
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318090467786527,
+     "t_rel_s": 52.42
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318091668862948,
+     "t_rel_s": 53.621
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318092869502425,
+     "t_rel_s": 54.822
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318094070638176,
+     "t_rel_s": 56.023
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318095271449895,
+     "t_rel_s": 57.224
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318096472143350,
+     "t_rel_s": 58.424
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318097673783213,
+     "t_rel_s": 59.626
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318098874773005,
+     "t_rel_s": 60.827
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318100075848211,
+     "t_rel_s": 62.028
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318101281175793,
+     "t_rel_s": 63.233
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318102482360339,
+     "t_rel_s": 64.434
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318103683576486,
+     "t_rel_s": 65.636
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318104884399212,
+     "t_rel_s": 66.836
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318106086107837,
+     "t_rel_s": 68.038
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318107288270414,
+     "t_rel_s": 69.24
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318108489691699,
+     "t_rel_s": 70.442
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318109694147506,
+     "t_rel_s": 71.646
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318110895299573,
+     "t_rel_s": 72.847
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318112099390701,
+     "t_rel_s": 74.051
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318113307698880,
+     "t_rel_s": 75.26
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318114512685478,
+     "t_rel_s": 76.465
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318115713854214,
+     "t_rel_s": 77.666
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318116915616948,
+     "t_rel_s": 78.868
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318118116688631,
+     "t_rel_s": 80.069
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318119318093574,
+     "t_rel_s": 81.27
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318120518920151,
+     "t_rel_s": 82.471
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318121719662837,
+     "t_rel_s": 83.672
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318122925794276,
+     "t_rel_s": 84.878
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318124129351547,
+     "t_rel_s": 86.081
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318125330452955,
+     "t_rel_s": 87.283
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318126531533190,
+     "t_rel_s": 88.484
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318127732561686,
+     "t_rel_s": 89.685
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318128934453117,
+     "t_rel_s": 90.887
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318130136648621,
+     "t_rel_s": 92.089
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318131337744272,
+     "t_rel_s": 93.29
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318132538757470,
+     "t_rel_s": 94.491
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318133747811858,
+     "t_rel_s": 95.7
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318134951938736,
+     "t_rel_s": 96.904
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318136153841683,
+     "t_rel_s": 98.106
+    },
+    {
+     "err": "dial tcp 10.96.250.2:80: i/o timeout",
+     "event": "dial_error",
+     "ns": 1796318137354926935,
+     "t_rel_s": 99.307
+    },
+    {
+     "connections": 113,
+     "event": "end",
+     "ns": 1796318138574187690,
+     "ok": 113,
+     "t_rel_s": 100.526
+    }
+   ]
+  }
+ },
+ "after_rollback": {
+  "behaviour": {
+   "affinity_clientip_distinct_backends": 0,
+   "affinity_errors": 60,
+   "no_affinity_distinct_backends": 0,
+   "no_affinity_errors": 60,
+   "nodeport_local_worker": "000",
+   "nodeport_local_controlplane": "000",
+   "nodeport_cluster_worker": "000",
+   "nodeport_cluster_controlplane": "000",
+   "nodeport_cluster_localhost_in_worker": "000"
+  },
+  "leftovers": {
+   "iptables_save_lines": 70,
+   "iptables_rules": 28,
+   "iptables_kube_rules": 18,
+   "nft_table_lines": 0,
+   "nft_chains": 0,
+   "nft_rules": null,
+   "ipvs_virtual_servers": 0,
+   "ipvs_real_servers": 0,
+   "ipset_entries": 0,
+   "kube_ipvs0_addresses": 0,
+   "kube_ipvs0_link": false,
+   "ipsets": []
+  }
+ }
+}

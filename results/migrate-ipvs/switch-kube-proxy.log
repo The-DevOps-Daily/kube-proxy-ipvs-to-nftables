@@ -1,0 +1,37 @@
+E1203 17:42:01.103784       1 cleanup.go:89] "Failed to execute iptables-restore" err=<
+	exit status 4: iptables-restore v1.8.9 (nf_tables): 
+	line 7: CHAIN_DEL failed (Device or resource busy): chain KUBE-MARK-MASQ
+ > table="nat"
+E1203 17:42:01.121100       1 cleanup.go:116] "Failed to execute iptables-restore" err=<
+	exit status 4: iptables-restore v1.8.9 (nf_tables): 
+	line 5: CHAIN_DEL failed (Device or resource busy): chain KUBE-PROXY-FIREWALL
+ > table="filter"
+E1203 17:42:01.258141       1 cleanup.go:89] "Failed to execute iptables-restore" err=<
+	exit status 4: ip6tables-restore v1.8.9 (nf_tables): 
+	line 7: CHAIN_DEL failed (Device or resource busy): chain KUBE-MARK-MASQ
+ > table="nat"
+E1203 17:42:01.280921       1 cleanup.go:116] "Failed to execute iptables-restore" err=<
+	exit status 4: ip6tables-restore v1.8.9 (nf_tables): 
+	line 5: CHAIN_DEL failed (Device or resource busy): chain KUBE-PROXY-FIREWALL
+ > table="filter"
+I1203 17:42:02.655138       1 shared_informer.go:524] "Waiting for caches to sync"
+I1203 17:42:02.755758       1 shared_informer.go:531] "Caches are synced"
+I1203 17:42:02.755849       1 server.go:228] "Successfully retrieved NodeIPs" NodeIPs=["172.18.0.3"]
+I1203 17:42:02.756743       1 server.go:265] "kube-proxy running in dual-stack mode" primary ipFamily="IPv4"
+I1203 17:42:02.756817       1 server_linux.go:231] "Using nftables Proxier"
+I1203 17:42:02.842492       1 server.go:530] "Version info" version="v1.37.0"
+I1203 17:42:02.842562       1 server.go:532] "Golang settings" GOGC="" GOMAXPROCS="" GOTRACEBACK=""
+I1203 17:42:02.845489       1 config.go:200] "Starting service config controller"
+I1203 17:42:02.845528       1 shared_informer.go:503] "Waiting for caches to sync" controller="service config"
+I1203 17:42:02.847341       1 config.go:106] "Starting endpoint slice config controller"
+I1203 17:42:02.847373       1 shared_informer.go:503] "Waiting for caches to sync" controller="endpoint slice config"
+I1203 17:42:02.847397       1 config.go:403] "Starting serviceCIDR config controller"
+I1203 17:42:02.847406       1 shared_informer.go:503] "Waiting for caches to sync" controller="serviceCIDR config"
+I1203 17:42:02.851243       1 config.go:309] "Starting node config controller"
+I1203 17:42:02.851293       1 shared_informer.go:503] "Waiting for caches to sync" controller="node config"
+I1203 17:42:02.851304       1 shared_informer.go:510] "Caches are synced" controller="node config"
+I1203 17:42:02.947512       1 shared_informer.go:510] "Caches are synced" controller="serviceCIDR config"
+I1203 17:42:03.348199       1 shared_informer.go:510] "Caches are synced" controller="endpoint slice config"
+I1203 17:42:05.146567       1 shared_informer.go:510] "Caches are synced" controller="service config"
+E1203 17:42:05.475190       1 proxier.go:1285] "Failed to list existing sets" err="receiveAckAware: netlink receive: no such file or directory" ipFamily="IPv4"
+E1203 17:43:54.526315       1 proxier.go:1285] "Failed to list existing sets" err="receiveAckAware: netlink receive: no such file or directory" ipFamily="IPv6"

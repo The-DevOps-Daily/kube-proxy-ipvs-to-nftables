@@ -1,0 +1,71 @@
+# Backends and the clients, all on the worker node, so every measured connection goes
+# through the worker's kube-proxy rules. Three clients, so that tests do not share a
+# source IP: a direct connection to a pod and a DNATed connection to a ClusterIP from the
+# same IP and port collide in conntrack (same reply tuple) and the second SYN is dropped.
+#   client       ClusterIP handshakes and programming probes
+#   client-base  pod IP handshakes (the baseline)
+#   client-rate  the requests-per-second test
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: bench
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: bench
+spec:
+  replicas: 10
+  selector:
+    matchLabels: {app: backend}
+  template:
+    metadata:
+      labels: {app: backend}
+    spec:
+      nodeSelector: {kubernetes.io/hostname: kpm-worker}
+      containers:
+        - name: serve
+          image: probe:local
+          imagePullPolicy: Never
+          args: ["serve", "--port", "8080"]
+          ports: [{containerPort: 8080}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client
+  namespace: bench
+spec:
+  nodeSelector: {kubernetes.io/hostname: kpm-worker}
+  containers:
+    - name: client
+      image: probe:local
+      imagePullPolicy: Never
+      command: ["sleep", "8640000"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client-base
+  namespace: bench
+spec:
+  nodeSelector: {kubernetes.io/hostname: kpm-worker}
+  containers:
+    - name: client
+      image: probe:local
+      imagePullPolicy: Never
+      command: ["sleep", "8640000"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client-rate
+  namespace: bench
+spec:
+  nodeSelector: {kubernetes.io/hostname: kpm-worker}
+  containers:
+    - name: client
+      image: probe:local
+      imagePullPolicy: Never
+      command: ["sleep", "8640000"]

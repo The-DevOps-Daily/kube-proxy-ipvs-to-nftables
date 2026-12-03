@@ -1,0 +1,85 @@
+# iptables, 2026-12-03T18:43:35+00:00, 200 Services. Node commands run with nsenter -t <worker pid> -n; nft, iptables via the kube-proxy pod.
+$ kubectl -n kube-system get configmap kube-proxy -o jsonpath='{.data.config\.conf}' | grep '^mode:'
+mode: iptables
+
+$ kubectl -n kube-system logs -l k8s-app=kube-proxy --tail=-1 | grep -E 'deprecated|Proxier'
+I1203 18:42:30.671630       1 server_linux.go:144] "Using iptables Proxier"
+I1203 18:42:34.813220       1 server_linux.go:144] "Using iptables Proxier"
+
+$ kubectl -n kube-system get configmap kube-proxy -o yaml | sed 's/^    mode: iptables$/    mode: nftables/' | grep '^    mode:'
+    mode: nftables
+
+$ nsenter -t 948092 -n ip -br link show kube-ipvs0
+Device "kube-ipvs0" does not exist.
+
+$ nsenter -t 948092 -n ip -o -4 addr show dev kube-ipvs0 | wc -l
+Device "kube-ipvs0" does not exist.
+0
+
+$ nsenter -t 948092 -n ipvsadm -Ln -t 10.96.16.1:80
+No such service
+
+$ nsenter -t 948092 -n ipvsadm -Ln | grep -c '^TCP'
+0
+
+$ nsenter -t 948092 -n cat /proc/sys/net/ipv4/vs/conntrack
+0
+
+$ nsenter -t 948092 -n ipset list -n | grep -c KUBE
+0
+
+$ kubectl -n kube-system exec kube-proxy-5thz5 -- iptables-save | grep -c '^-A KUBE-'
+2238
+
+$ kubectl -n kube-system exec kube-proxy-5thz5 -- iptables-save | grep '^-A KUBE-' | grep -v -E 'KUBE-(SVC|SEP|EXT)-' | head -40
+-A KUBE-FIREWALL ! -s 127.0.0.0/8 -d 127.0.0.0/8 -m comment --comment "block incoming localnet connections" -m conntrack ! --ctstate RELATED,ESTABLISHED,DNAT -j DROP
+-A KUBE-FORWARD -m conntrack --ctstate INVALID -m nfacct --nfacct-name  ct_state_invalid_dropped_pkts -j DROP
+-A KUBE-FORWARD -m comment --comment "kubernetes forwarding rules" -m mark --mark 0x4000/0x4000 -j ACCEPT
+-A KUBE-FORWARD -m comment --comment "kubernetes forwarding conntrack rule" -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A KUBE-MARK-MASQ -j MARK --set-xmark 0x4000/0x4000
+-A KUBE-POSTROUTING -m mark ! --mark 0x4000/0x4000 -j RETURN
+-A KUBE-POSTROUTING -j MARK --set-xmark 0x4000/0x0
+-A KUBE-POSTROUTING -m comment --comment "kubernetes service traffic requiring SNAT" -j MASQUERADE --random-fully
+-A KUBE-SERVICES -m comment --comment "kubernetes service nodeports; NOTE: this must be the last rule in this chain" -m addrtype --dst-type LOCAL -j KUBE-NODEPORTS
+
+$ kubectl -n kube-system exec kube-proxy-5thz5 -- iptables -t nat -S KUBE-SERVICES | grep -c -- '--dport'
+204
+
+$ kubectl -n kube-system exec kube-proxy-5thz5 -- iptables -t nat -S | grep 'scale/svc-00000' | head -8
+-A KUBE-SEP-2QVMLD5AD6UWXC3X -s 10.244.1.10/32 -m comment --comment "scale/svc-00000" -j KUBE-MARK-MASQ
+-A KUBE-SEP-2QVMLD5AD6UWXC3X -p tcp -m comment --comment "scale/svc-00000" -m tcp -j DNAT --to-destination 10.244.1.10:8080
+-A KUBE-SEP-RKVMYQPGU3B64PZH -s 10.244.1.12/32 -m comment --comment "scale/svc-00000" -j KUBE-MARK-MASQ
+-A KUBE-SEP-RKVMYQPGU3B64PZH -p tcp -m comment --comment "scale/svc-00000" -m tcp -j DNAT --to-destination 10.244.1.12:8080
+-A KUBE-SEP-WWGYEDMKDZEFHBLK -s 10.244.1.11/32 -m comment --comment "scale/svc-00000" -j KUBE-MARK-MASQ
+-A KUBE-SEP-WWGYEDMKDZEFHBLK -p tcp -m comment --comment "scale/svc-00000" -m tcp -j DNAT --to-destination 10.244.1.11:8080
+-A KUBE-SERVICES -d 10.96.16.1/32 -p tcp -m comment --comment "scale/svc-00000 cluster IP" -m tcp --dport 80 -j KUBE-SVC-43357VHOFOL3VD5V
+-A KUBE-SVC-43357VHOFOL3VD5V ! -s 10.244.0.0/16 -d 10.96.16.1/32 -p tcp -m comment --comment "scale/svc-00000 cluster IP" -m tcp --dport 80 -j KUBE-MARK-MASQ
+
+$ kubectl -n kube-system exec kube-proxy-5thz5 -- nft list tables
+table ip nat
+table ip mangle
+table ip filter
+table ip6 mangle
+table ip6 nat
+table ip6 filter
+table inet kindnet-network-policies
+
+$ kubectl -n kube-system exec kube-proxy-5thz5 -- nft list map ip kube-proxy service-ips | grep -c ' : goto '
+Error: No such file or directory
+list map ip kube-proxy service-ips
+            ^^^^^^^^^^
+command terminated with exit code 1
+0
+
+$ kubectl -n kube-system exec kube-proxy-5thz5 -- nft list map ip kube-proxy service-ips | grep '10.96.16.1 ' | head -3
+Error: No such file or directory
+list map ip kube-proxy service-ips
+            ^^^^^^^^^^
+command terminated with exit code 1
+
+$ kubectl -n kube-system exec kube-proxy-5thz5 -- nft list table ip kube-proxy | grep -A8 'chain service-.*scale/svc-00000/tcp' | head -20
+Error: No such file or directory
+list table ip kube-proxy
+              ^^^^^^^^^^
+command terminated with exit code 1
+

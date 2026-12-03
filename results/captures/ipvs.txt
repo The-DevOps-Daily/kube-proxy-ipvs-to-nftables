@@ -1,0 +1,95 @@
+# ipvs, 2026-12-03T18:37:50+00:00, 200 Services. Node commands run with nsenter -t <worker pid> -n; nft, iptables via the kube-proxy pod.
+$ kubectl -n kube-system get configmap kube-proxy -o jsonpath='{.data.config\.conf}' | grep '^mode:'
+mode: ipvs
+
+$ kubectl -n kube-system logs -l k8s-app=kube-proxy --tail=-1 | grep -E 'deprecated|Proxier'
+I1203 18:36:49.696703       1 server_linux.go:191] "Using ipvs Proxier"
+E1203 18:36:49.696732       1 server_linux.go:193] "The ipvs proxier has been deprecated and will be disabled by default in Kubernetes 1.40 and removed in Kubernetes 1.43. Migrate to the 'nftables' proxier instead."
+I1203 18:36:42.292588       1 server_linux.go:191] "Using ipvs Proxier"
+E1203 18:36:42.292608       1 server_linux.go:193] "The ipvs proxier has been deprecated and will be disabled by default in Kubernetes 1.40 and removed in Kubernetes 1.43. Migrate to the 'nftables' proxier instead."
+
+$ kubectl -n kube-system get configmap kube-proxy -o yaml | sed 's/^    mode: ipvs$/    mode: nftables/' | grep '^    mode:'
+    mode: nftables
+
+$ nsenter -t 928813 -n ip -br link show kube-ipvs0
+kube-ipvs0       DOWN           3a:a0:1d:1c:e8:87 <BROADCAST,NOARP> 
+
+$ nsenter -t 928813 -n ip -o -4 addr show dev kube-ipvs0 | wc -l
+202
+
+$ nsenter -t 928813 -n ipvsadm -Ln -t 10.96.16.1:80
+Prot LocalAddress:Port Scheduler Flags
+  -> RemoteAddress:Port           Forward Weight ActiveConn InActConn
+TCP  10.96.16.1:80 rr
+  -> 10.244.1.10:8080             Masq    1      0          0         
+  -> 10.244.1.11:8080             Masq    1      0          0         
+  -> 10.244.1.12:8080             Masq    1      0          0         
+
+$ nsenter -t 928813 -n ipvsadm -Ln | grep -c '^TCP'
+203
+
+$ nsenter -t 928813 -n cat /proc/sys/net/ipv4/vs/conntrack
+1
+
+$ nsenter -t 928813 -n ipset list -n | grep -c KUBE
+34
+
+$ kubectl -n kube-system exec kube-proxy-729rx -- iptables-save | grep -c '^-A KUBE-'
+21
+
+$ kubectl -n kube-system exec kube-proxy-729rx -- iptables-save | grep '^-A KUBE-' | grep -v -E 'KUBE-(SVC|SEP|EXT)-' | head -40
+-A KUBE-FIREWALL ! -s 127.0.0.0/8 -d 127.0.0.0/8 -m comment --comment "block incoming localnet connections" -m conntrack ! --ctstate RELATED,ESTABLISHED,DNAT -j DROP
+-A KUBE-FORWARD -m comment --comment "kubernetes forwarding rules" -m mark --mark 0x4000/0x4000 -j ACCEPT
+-A KUBE-FORWARD -m comment --comment "kubernetes forwarding conntrack rule" -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A KUBE-IPVS-FILTER -m set --match-set KUBE-LOAD-BALANCER dst,dst -j RETURN
+-A KUBE-IPVS-FILTER -m set --match-set KUBE-CLUSTER-IP dst,dst -j RETURN
+-A KUBE-IPVS-FILTER -m set --match-set KUBE-EXTERNAL-IP dst,dst -j RETURN
+-A KUBE-IPVS-FILTER -m set --match-set KUBE-EXTERNAL-IP-LOCAL dst,dst -j RETURN
+-A KUBE-IPVS-FILTER -m set --match-set KUBE-HEALTH-CHECK-NODE-PORT dst -j RETURN
+-A KUBE-IPVS-FILTER -m conntrack --ctstate NEW -m set --match-set KUBE-IPVS-IPS dst -j REJECT --reject-with icmp-port-unreachable
+-A KUBE-NODE-PORT -m comment --comment "Kubernetes health check node port" -m set --match-set KUBE-HEALTH-CHECK-NODE-PORT dst -j ACCEPT
+-A KUBE-SOURCE-RANGES-FIREWALL -j DROP
+-A KUBE-LOAD-BALANCER -j KUBE-MARK-MASQ
+-A KUBE-MARK-MASQ -j MARK --set-xmark 0x4000/0x4000
+-A KUBE-POSTROUTING -m comment --comment "Kubernetes endpoints dst ip:port, source ip for solving hairpin purpose" -m set --match-set KUBE-LOOP-BACK dst,dst,src -j MASQUERADE
+-A KUBE-POSTROUTING -m mark ! --mark 0x4000/0x4000 -j RETURN
+-A KUBE-POSTROUTING -j MARK --set-xmark 0x4000/0x0
+-A KUBE-POSTROUTING -m comment --comment "kubernetes service traffic requiring SNAT" -j MASQUERADE --random-fully
+-A KUBE-SERVICES -s 127.0.0.0/8 -j RETURN
+-A KUBE-SERVICES ! -s 10.244.0.0/16 -m comment --comment "Kubernetes service cluster ip + port for masquerade purpose" -m set --match-set KUBE-CLUSTER-IP dst,dst -j KUBE-MARK-MASQ
+-A KUBE-SERVICES -m addrtype --dst-type LOCAL -j KUBE-NODE-PORT
+-A KUBE-SERVICES -m set --match-set KUBE-CLUSTER-IP dst,dst -j ACCEPT
+
+$ kubectl -n kube-system exec kube-proxy-729rx -- iptables -t nat -S KUBE-SERVICES | grep -c -- '--dport'
+0
+
+$ kubectl -n kube-system exec kube-proxy-729rx -- iptables -t nat -S | grep 'scale/svc-00000' | head -8
+
+$ kubectl -n kube-system exec kube-proxy-729rx -- nft list tables
+table ip nat
+table ip mangle
+table ip filter
+table ip6 mangle
+table ip6 nat
+table ip6 filter
+table inet kindnet-network-policies
+
+$ kubectl -n kube-system exec kube-proxy-729rx -- nft list map ip kube-proxy service-ips | grep -c ' : goto '
+Error: No such file or directory
+list map ip kube-proxy service-ips
+            ^^^^^^^^^^
+command terminated with exit code 1
+0
+
+$ kubectl -n kube-system exec kube-proxy-729rx -- nft list map ip kube-proxy service-ips | grep '10.96.16.1 ' | head -3
+Error: No such file or directory
+list map ip kube-proxy service-ips
+            ^^^^^^^^^^
+command terminated with exit code 1
+
+$ kubectl -n kube-system exec kube-proxy-729rx -- nft list table ip kube-proxy | grep -A8 'chain service-.*scale/svc-00000/tcp' | head -20
+Error: No such file or directory
+list table ip kube-proxy
+              ^^^^^^^^^^
+command terminated with exit code 1
+

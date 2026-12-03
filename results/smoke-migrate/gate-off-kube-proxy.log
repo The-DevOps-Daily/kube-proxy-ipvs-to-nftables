@@ -1,0 +1,4 @@
+I1203 13:51:18.742406       1 feature_gate.go:477] "Warning: setting deprecated feature gate. It will be removed in a future release." featureGate="KubeProxyIPVS" value=false
+I1203 13:51:18.743177       1 feature_gate.go:477] "Warning: setting deprecated feature gate. It will be removed in a future release." featureGate="KubeProxyIPVS" value=false
+E1203 13:51:18.743390       1 run.go:72] "command failed" err="failed validate: KubeProxyConfiguration.Mode.ProxyMode: Invalid value: \"ipvs\": must be iptables, nftables or blank (blank means the best-available proxy [currently iptables])"
+unable to retrieve container logs for containerd://b37f4c357203a079904a7d89bada824d1f7c240a27e832e0f662137ae3ff37bc

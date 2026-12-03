@@ -1,0 +1,71 @@
+# nftables, 2026-12-03T18:41:49+00:00, 200 Services. Node commands run with nsenter -t <worker pid> -n; nft, iptables via the kube-proxy pod.
+$ kubectl -n kube-system get configmap kube-proxy -o jsonpath='{.data.config\.conf}' | grep '^mode:'
+mode: nftables
+
+$ kubectl -n kube-system logs -l k8s-app=kube-proxy --tail=-1 | grep -E 'deprecated|Proxier'
+I1203 18:40:41.668209       1 server_linux.go:231] "Using nftables Proxier"
+I1203 18:40:44.930641       1 server_linux.go:231] "Using nftables Proxier"
+
+$ kubectl -n kube-system get configmap kube-proxy -o yaml | sed 's/^    mode: nftables$/    mode: nftables/' | grep '^    mode:'
+    mode: nftables
+
+$ nsenter -t 939466 -n ip -br link show kube-ipvs0
+Device "kube-ipvs0" does not exist.
+
+$ nsenter -t 939466 -n ip -o -4 addr show dev kube-ipvs0 | wc -l
+Device "kube-ipvs0" does not exist.
+0
+
+$ nsenter -t 939466 -n ipvsadm -Ln -t 10.96.16.1:80
+No such service
+
+$ nsenter -t 939466 -n ipvsadm -Ln | grep -c '^TCP'
+0
+
+$ nsenter -t 939466 -n cat /proc/sys/net/ipv4/vs/conntrack
+0
+
+$ nsenter -t 939466 -n ipset list -n | grep -c KUBE
+0
+
+$ kubectl -n kube-system exec kube-proxy-bs7kb -- iptables-save | grep -c '^-A KUBE-'
+1
+
+$ kubectl -n kube-system exec kube-proxy-bs7kb -- iptables-save | grep '^-A KUBE-' | grep -v -E 'KUBE-(SVC|SEP|EXT)-' | head -40
+-A KUBE-FIREWALL ! -s 127.0.0.0/8 -d 127.0.0.0/8 -m comment --comment "block incoming localnet connections" -m conntrack ! --ctstate RELATED,ESTABLISHED,DNAT -j DROP
+
+$ kubectl -n kube-system exec kube-proxy-bs7kb -- iptables -t nat -S KUBE-SERVICES | grep -c -- '--dport'
+iptables v1.8.9 (nf_tables): chain `KUBE-SERVICES' in table `nat' is incompatible, use 'nft' tool.
+command terminated with exit code 1
+0
+
+$ kubectl -n kube-system exec kube-proxy-bs7kb -- iptables -t nat -S | grep 'scale/svc-00000' | head -8
+
+$ kubectl -n kube-system exec kube-proxy-bs7kb -- nft list tables
+table ip nat
+table ip mangle
+table ip filter
+table ip6 mangle
+table ip6 nat
+table ip6 filter
+table ip kube-proxy
+table ip6 kube-proxy
+table inet kindnet-network-policies
+
+$ kubectl -n kube-system exec kube-proxy-bs7kb -- nft list map ip kube-proxy service-ips | grep -c ' : goto '
+204
+
+$ kubectl -n kube-system exec kube-proxy-bs7kb -- nft list map ip kube-proxy service-ips | grep '10.96.16.1 ' | head -3
+			     10.96.16.1 . tcp . 80 : goto service-SPEIUDYJ-scale/svc-00000/tcp/,
+
+$ kubectl -n kube-system exec kube-proxy-bs7kb -- nft list table ip kube-proxy | grep -A8 'chain service-.*scale/svc-00000/tcp' | head -20
+	chain service-SPEIUDYJ-scale/svc-00000/tcp/ {
+		meta l4proto tcp dnat ip to numgen random mod 3 map { 0 : 10.244.1.10 . 8080, 1 : 10.244.1.11 . 8080, 2 : 10.244.1.12 . 8080 }
+	}
+
+	chain service-C6MKHRKI-scale/svc-00087/tcp/ {
+		meta l4proto tcp dnat ip to numgen random mod 3 map { 0 : 10.244.1.7 . 8080, 1 : 10.244.1.8 . 8080, 2 : 10.244.1.9 . 8080 }
+	}
+
+	chain service-K4EKOV2V-scale/svc-00073/tcp/ {
+

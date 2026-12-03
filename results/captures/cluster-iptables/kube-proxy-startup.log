@@ -1,0 +1,23 @@
+I1203 18:42:34.662526       1 shared_informer.go:524] "Waiting for caches to sync"
+I1203 18:42:34.763695       1 shared_informer.go:531] "Caches are synced"
+I1203 18:42:34.763783       1 server.go:228] "Successfully retrieved NodeIPs" NodeIPs=["172.18.0.2"]
+I1203 18:42:34.764134       1 sysctls.go:192] "Set sysctl" entry="net/netfilter/nf_conntrack_tcp_timeout_established" value=86400
+I1203 18:42:34.764194       1 sysctls.go:192] "Set sysctl" entry="net/netfilter/nf_conntrack_tcp_timeout_close_wait" value=3600
+E1203 18:42:34.764226       1 server.go:256] "Kube-proxy configuration may be incomplete or incorrect" err="nodePortAddresses is unset; NodePort connections will be accepted on all local IPs. Consider using `--nodeport-addresses primary`"
+I1203 18:42:34.813022       1 server.go:265] "kube-proxy running in dual-stack mode" primary ipFamily="IPv4"
+I1203 18:42:34.813220       1 server_linux.go:144] "Using iptables Proxier"
+I1203 18:42:34.820752       1 proxier.go:231] "Setting route_localnet=1 to allow node-ports on localhost; to change this either disable iptables.localhostNodePorts (--iptables-localhost-nodeports) or set nodePortAddresses (--nodeport-addresses) to filter loopback addresses" ipFamily="IPv4"
+I1203 18:42:34.821374       1 server.go:530] "Version info" version="v1.37.0"
+I1203 18:42:34.821424       1 server.go:532] "Golang settings" GOGC="" GOMAXPROCS="" GOTRACEBACK=""
+I1203 18:42:34.825270       1 config.go:200] "Starting service config controller"
+I1203 18:42:34.825301       1 shared_informer.go:503] "Waiting for caches to sync" controller="service config"
+I1203 18:42:34.825378       1 config.go:403] "Starting serviceCIDR config controller"
+I1203 18:42:34.825420       1 shared_informer.go:503] "Waiting for caches to sync" controller="serviceCIDR config"
+I1203 18:42:34.825446       1 config.go:106] "Starting endpoint slice config controller"
+I1203 18:42:34.825451       1 shared_informer.go:503] "Waiting for caches to sync" controller="endpoint slice config"
+I1203 18:42:34.825720       1 config.go:309] "Starting node config controller"
+I1203 18:42:34.825741       1 shared_informer.go:503] "Waiting for caches to sync" controller="node config"
+I1203 18:42:34.825748       1 shared_informer.go:510] "Caches are synced" controller="node config"
+I1203 18:42:34.926349       1 shared_informer.go:510] "Caches are synced" controller="endpoint slice config"
+I1203 18:42:34.926362       1 shared_informer.go:510] "Caches are synced" controller="serviceCIDR config"
+I1203 18:42:34.926390       1 shared_informer.go:510] "Caches are synced" controller="service config"

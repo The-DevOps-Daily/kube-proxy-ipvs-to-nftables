@@ -1,0 +1,22 @@
+16:34:30 [iptables r2] step 1000: bulk create 1000
+16:34:50   bulk api 7.9s sentinel 972.598961 ms
+16:35:11   rules {'iptables_save_lines': 15132, 'iptables_rules': 11073, 'iptables_kube_rules': 11063, 'nft_table_lines': 0, 'nft_chains': 0, 'nft_rules': None, 'ipvs_virtual_servers': 0, 'ipvs_real_servers': 0, 'ipset_entries': 0, 'kube_ipvs0_addresses': 0}
+16:37:55   new service ms [1305, 1308, 1304, 1596, 1250]
+16:37:55   program ms [118, 124, 119, 174, 149, 162, 134, 144, 124, 153, 155, 134, 159, 135, 164]
+16:38:12   rate 5715 rps, errors 0
+16:39:27   churn 1280 patches, 0 errors, program ms [800, 922, 844, 920, 1375, 693, 846, 849, 809]
+16:39:42 [iptables r2] step 5000: bulk create 4000
+16:40:43   bulk api 48.9s sentinel 2077.345882 ms
+16:41:06   rules {'iptables_save_lines': 75582, 'iptables_rules': 55403, 'iptables_kube_rules': 55393, 'nft_table_lines': 0, 'nft_chains': 0, 'nft_rules': None, 'ipvs_virtual_servers': 0, 'ipvs_real_servers': 0, 'ipset_entries': 0, 'kube_ipvs0_addresses': 0}
+16:44:17   new service ms [3893, 2554, 2880, 2726, 2629]
+16:44:17   program ms [759, 943, 1308, 1220, 1159, 2619, 1234, 1204, 1211, 1354, 2680, 1379, 1167, 1285, 1219]
+16:44:36   rate 5210 rps, errors 0
+16:45:51   churn 1300 patches, 0 errors, program ms [2744, 1530, 1939, 1732, 1628, 1442, 1570, 1457]
+16:46:06 [iptables r2] step 10000: bulk create 5000
+16:47:36   bulk api 75.1s sentinel 3858.512426 ms
+16:48:01   rules {'iptables_save_lines': 151017, 'iptables_rules': 110722, 'iptables_kube_rules': 110712, 'nft_table_lines': 0, 'nft_chains': 0, 'nft_rules': None, 'ipvs_virtual_servers': 0, 'ipvs_real_servers': 0, 'ipset_entries': 0, 'kube_ipvs0_addresses': 0}
+16:52:17   new service ms [9368, 5569, 5867, 9702, 6525]
+16:52:17   program ms [6414, 2530, 2819, 3645, 6078, 3218, 5193, 6592, 2731, 3478, 3431, 5659, 3904, 3374, 3078]
+16:52:38   rate 4075 rps, errors 0
+16:53:51   churn 1100 patches, 0 errors, program ms [7118, 6675, 5280, 4967, 5759]
+16:54:06 done

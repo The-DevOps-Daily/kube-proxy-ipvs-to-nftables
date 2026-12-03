@@ -1,0 +1,22 @@
+15:36:12 [nftables r1] step 1000: bulk create 1000
+15:36:31   bulk api 7.8s sentinel 414.059545 ms
+15:36:52   rules {'iptables_save_lines': 45, 'iptables_rules': 13, 'iptables_kube_rules': 3, 'nft_table_lines': 5656, 'nft_chains': 1020, 'nft_rules': 1027, 'nft_set_map_elements': 2019, 'ipvs_virtual_servers': 0, 'ipvs_real_servers': 0, 'ipset_entries': 0, 'kube_ipvs0_addresses': 0}
+15:39:33   new service ms [1102, 1094, 1085, 1090, 1088]
+15:39:33   program ms [59, 70, 59, 59, 69, 55, 60, 69, 64, 60, 60, 60, 64, 225, 69]
+15:39:51   rate 7658 rps, errors 0
+15:41:06   churn 1280 patches, 0 errors, program ms [150, 283, 399, 357, 324, 365, 134, 369, 220, 217]
+15:41:21 [nftables r1] step 5000: bulk create 4000
+15:42:14   bulk api 40.5s sentinel 1063.478463 ms
+15:42:40   rules {'iptables_save_lines': 45, 'iptables_rules': 13, 'iptables_kube_rules': 3, 'nft_table_lines': 27826, 'nft_chains': 5051, 'nft_rules': 5058, 'nft_set_map_elements': 10081, 'ipvs_virtual_servers': 0, 'ipvs_real_servers': 0, 'ipset_entries': 0, 'kube_ipvs0_addresses': 0}
+15:45:25   new service ms [1553, 1621, 1466, 1428, 1429]
+15:45:25   program ms [209, 194, 209, 279, 263, 210, 204, 239, 205, 184, 234, 209, 199, 214, 204]
+15:45:43   rate 5759 rps, errors 0
+15:47:01   churn 1360 patches, 0 errors, program ms [914, 793, 629, 545, 388, 347, 391, 409, 284, 1460]
+15:47:16 [nftables r1] step 10000: bulk create 5000
+15:48:36   bulk api 65.6s sentinel 3769.081315 ms
+15:49:14   rules {'iptables_save_lines': 45, 'iptables_rules': 13, 'iptables_kube_rules': 3, 'nft_table_lines': 55497, 'nft_chains': 10082, 'nft_rules': 10089, 'nft_set_map_elements': 20143, 'ipvs_virtual_servers': 0, 'ipvs_real_servers': 0, 'ipset_entries': 0, 'kube_ipvs0_addresses': 0}
+15:52:06   new service ms [1859, 1835, 1849, 1845, 2342]
+15:52:06   program ms [449, 485, 484, 509, 535, 449, 511, 589, 625, 514, 550, 499, 454, 454, 459]
+15:52:23   rate 7041 rps, errors 0
+15:53:35   churn 1240 patches, 0 errors, program ms [919, 599, 2379, 2447, 1143, 794, 2154, 2199]
+15:53:50 done

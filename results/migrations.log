@@ -1,0 +1,155 @@
+=== 2026-12-03T17:30:07+00:00 migrate ipvs -> nftables
+Creating cluster "kpm" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+ • Waiting ≤ 3m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 3m0s for control-plane = Ready ⏳
+ • Ready after 10s 💚
+Set kubectl context to "kind-kpm"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kpm
+
+Thanks for using kind! 😊
+Image: "probe:local" with ID "sha256:46080d57c8fafe643b72e44936d125660ad2e57556082bfbea86f1073c32490d" not yet present on node "kpm-control-plane", loading...
+Image: "probe:local" with ID "sha256:46080d57c8fafe643b72e44936d125660ad2e57556082bfbea86f1073c32490d" not yet present on node "kpm-worker", loading...
+namespace/bench created
+deployment.apps/backend created
+pod/client created
+pod/client-base created
+pod/client-rate created
+Waiting for deployment "backend" rollout to finish: 0 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 1 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 2 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 3 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 4 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 5 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 6 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 7 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 8 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 9 of 10 updated replicas are available...
+deployment "backend" successfully rolled out
+pod/client condition met
+pod/client-base condition met
+pod/client-rate condition met
+daemon set "kube-proxy" successfully rolled out
+I1203 17:30:51.984519       1 server_linux.go:191] "Using ipvs Proxier"
+E1203 17:30:51.984723       1 server_linux.go:193] "The ipvs proxier has been deprecated and will be disabled by default in Kubernetes 1.40 and removed in Kubernetes 1.43. Migrate to the 'nftables' proxier instead."
+I1203 17:30:51.985205       1 proxier.go:332] "IPVS scheduler not specified, use rr by default" ipFamily="IPv4"
+I1203 17:30:51.985484       1 proxier.go:332] "IPVS scheduler not specified, use rr by default" ipFamily="IPv6"
+cluster ready (ipvs)
+17:31:30 creating 10000 Services and the test Services
+Traceback (most recent call last):
+  File "/root/kpm/scripts/40-migrate.py", line 256, in <module>
+    (out / "migrate.json").write_text(json.dumps(rec, indent=1))
+    ^^^^^^
+  File "/root/kpm/scripts/40-migrate.py", line 217, in main
+    "ports": [{"port": 80, "targetPort": 8080, "nodePort": 30080, "protocol": "TCP"}]})
+                  ^^^^^^^^^^^^^
+  File "/root/kpm/scripts/40-migrate.py", line 132, in wait_synced
+    ok = ok + 1 if synced(node.WORKER) and synced(CP) else 0
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: kube-proxy did not settle
+17:36:25 before {"behaviour": {"affinity_clientip_distinct_backends": 1, "affinity_errors": 0, "no_affinity_distinct_backends": 3, "no_affinity_errors": 0, "nodeport_local_worker": "200", "nodeport_local_controlplane": "000", "nodeport_cluster_worker": "200", "nodeport_cluster_controlplane": "200", "nodeport_cluster_localhost_in_worker": "000"}, "leftovers": {"iptables_save_lines": 87, "iptables_rules": 44, "iptables_kube_rules": 34, "nft_table_lines": 0, "nft_chains": 0, "nft_rules": null, "ipvs_virtual_servers": 10012, "ipvs_real_servers": 30031, "ipset_entries": 20027, "kube_ipvs0_addresses": 10006, "kube_ipvs0_link": true, "ipsets": ["KUBE-6-CLUSTER-IP", "KUBE-6-EXTERNAL-IP", "KUBE-6-EXTERNAL-IP-LOCAL", "KUBE-6-HEALTH-CHECK-NODE-PORT", "KUBE-6-IPVS-IPS", "KUBE-6-LOAD-BALANCER", "KUBE-6-LOAD-BALANCER-FW", "KUBE-6-LOAD-BALANCER-LOCAL", "KUBE-6-LOAD-BALANCER-SOURCE-CID", "KUBE-6-LOAD-BALANCER-SOURCE-IP", "KUBE-6-LOOP-BACK", "KUBE-6-NODE-PORT-LOCAL-SCTP-HAS", "KUBE-6-NODE-PORT-LOCAL-TCP", "KUBE-6-NODE-PORT-LOCAL-UDP", "KUBE-6-NODE-PORT-SCTP-HASH", "KUBE-6-NODE-PORT-TCP", "KUBE-6-NODE-PORT-UDP", "KUBE-CLUSTER-IP", "KUBE-EXTERNAL-IP", "KUBE-EXTERNAL-IP-LOCAL", "KUBE-HEALTH-CHECK-NODE-PORT", "KUBE-IPVS-IPS", "KUBE-LOAD-BALANCER", "KUBE-LOAD-BALANCER-FW", "KUBE-LOAD-BALANCER-LOCAL", "KUBE-LOAD-BALANCER-SOURCE-CIDR", "KUBE-LOAD-BALANCER-SOURCE-IP", "KUBE-LOOP-BACK", "KUBE-NODE-PORT-LOCAL-SCTP-HASH", "KUBE-NODE-PORT-LOCAL-TCP", "KUBE-NODE-PORT-LOCAL-UDP", "KUBE-NODE-PORT-SCTP-HASH", "KUBE-NODE-PORT-TCP", "KUBE-NODE-PORT-UDP"]}}
+17:36:49   restart-ipvs: ipvs rolled out in 3.8s
+17:36:54   restart-ipvs: first sync {'process_start_s': 3.02, 'first_sync_done_s': 8.99, 'full_sync_count': 0, 'full_sync_sum_s': 0}
+17:41:37 restart-ipvs {"mode": "ipvs", "rollout_seconds": 3.842599914, "first_sync": {"process_start_s": 3.02, "first_sync_done_s": 8.99, "full_sync_count": 0, "full_sync_sum_s": 0}, "hold": {"errors": 0, "first_error_s": null, "last_error_s": null, "error_kinds": [], "ok": 1492, "connections": 1}, "fresh": {"errors": 0, "first_error_s": null, "last_error_s": null, "error_kinds": [], "ok": 1487, "connections": 1487}, "settle_s": 7.6}
+17:41:37 restart-ipvs after {"behaviour": {"affinity_clientip_distinct_backends": 1, "affinity_errors": 0, "no_affinity_distinct_backends": 3, "no_affinity_errors": 0, "nodeport_local_worker": "200", "nodeport_local_controlplane": "000", "nodeport_cluster_worker": "200", "nodeport_cluster_controlplane": "200", "nodeport_cluster_localhost_in_worker": "000"}, "leftovers": {"iptables_save_lines": 87, "iptables_rules": 44, "iptables_kube_rules": 34, "nft_table_lines": 0, "nft_chains": 0, "nft_rules": null, "ipvs_virtual_servers": 10012, "ipvs_real_servers": 30031, "ipset_entries": 20027, "kube_ipvs0_addresses": 10006, "kube_ipvs0_link": true, "ipsets": ["KUBE-6-CLUSTER-IP", "KUBE-6-EXTERNAL-IP", "KUBE-6-EXTERNAL-IP-LOCAL", "KUBE-6-HEALTH-CHECK-NODE-PORT", "KUBE-6-IPVS-IPS", "KUBE-6-LOAD-BALANCER", "KUBE-6-LOAD-BALANCER-FW", "KUBE-6-LOAD-BALANCER-LOCAL", "KUBE-6-LOAD-BALANCER-SOURCE-CID", "KUBE-6-LOAD-BALANCER-SOURCE-IP", "KUBE-6-LOOP-BACK", "KUBE-6-NODE-PORT-LOCAL-SCTP-HAS", "KUBE-6-NODE-PORT-LOCAL-TCP", "KUBE-6-NODE-PORT-LOCAL-UDP", "KUBE-6-NODE-PORT-SCTP-HASH", "KUBE-6-NODE-PORT-TCP", "KUBE-6-NODE-PORT-UDP", "KUBE-CLUSTER-IP", "KUBE-EXTERNAL-IP", "KUBE-EXTERNAL-IP-LOCAL", "KUBE-HEALTH-CHECK-NODE-PORT", "KUBE-IPVS-IPS", "KUBE-LOAD-BALANCER", "KUBE-LOAD-BALANCER-FW", "KUBE-LOAD-BALANCER-LOCAL", "KUBE-LOAD-BALANCER-SOURCE-CIDR", "KUBE-LOAD-BALANCER-SOURCE-IP", "KUBE-LOOP-BACK", "KUBE-NODE-PORT-LOCAL-SCTP-HASH", "KUBE-NODE-PORT-LOCAL-TCP", "KUBE-NODE-PORT-LOCAL-UDP", "KUBE-NODE-PORT-SCTP-HASH", "KUBE-NODE-POR
+17:42:00   switch: nftables rolled out in 3.0s
+17:43:54   switch: first sync {'process_start_s': 2.21, 'first_sync_done_s': 116.49, 'full_sync_count': 1.0, 'full_sync_sum_s': 109.349718937}
+17:47:02 switch {"mode": "nftables", "rollout_seconds": 2.999637928, "first_sync": {"process_start_s": 2.21, "first_sync_done_s": 116.49, "full_sync_count": 1.0, "full_sync_sum_s": 109.349718937}, "hold": {"errors": 92, "first_error_s": 3.506, "last_error_s": 115.822, "error_kinds": ["i/o timeout", "network is unreachable"], "ok": 928, "connections": 2}, "fresh": {"errors": 105, "first_error_s": 3.391, "last_error_s": 137.708, "error_kinds": ["connection refused", "i/o timeout", "network is unreachable"], "ok": 918, "connections": 918}, "settle_s": 7.5}
+17:47:02 switch after {"behaviour": {"affinity_clientip_distinct_backends": 1, "affinity_errors": 0, "no_affinity_distinct_backends": 3, "no_affinity_errors": 0, "nodeport_local_worker": "200", "nodeport_local_controlplane": "000", "nodeport_cluster_worker": "200", "nodeport_cluster_controlplane": "200", "nodeport_cluster_localhost_in_worker": "000"}, "leftovers": {"iptables_save_lines": 45, "iptables_rules": 13, "iptables_kube_rules": 3, "nft_table_lines": 55230, "nft_chains": 10029, "nft_rules": 10046, "nft_set_map_elements": 20028, "ipvs_virtual_servers": 0, "ipvs_real_servers": 0, "ipset_entries": 0, "kube_ipvs0_addresses": 0, "kube_ipvs0_link": false, "ipsets": ["KUBE-6-CLUSTER-IP", "KUBE-6-EXTERNAL-IP", "KUBE-6-EXTERNAL-IP-LOCAL", "KUBE-6-HEALTH-CHECK-NODE-PORT", "KUBE-6-IPVS-IPS", "KUBE-6-LOAD-BALANCER", "KUBE-6-LOAD-BALANCER-FW", "KUBE-6-LOAD-BALANCER-LOCAL", "KUBE-6-LOAD-BALANCER-SOURCE-CID", "KUBE-6-LOAD-BALANCER-SOURCE-IP", "KUBE-6-LOOP-BACK", "KUBE-6-NODE-PORT-LOCAL-SCTP-HAS", "KUBE-6-NODE-PORT-LOCAL-TCP", "KUBE-6-NODE-PORT-LOCAL-UDP", "KUBE-6-NODE-PORT-SCTP-HASH", "KUBE-6-NODE-PORT-TCP", "KUBE-6-NODE-PORT-UDP"]}}
+17:47:29   restart-nftables: nftables rolled out in 7.0s
+17:50:25   restart-nftables: first sync {'process_start_s': 6.07, 'first_sync_done_s': 182.61, 'full_sync_count': 2.0, 'full_sync_sum_s': 172.479027145}
+17:52:27 restart-nftables {"mode": "nftables", "rollout_seconds": 7.033706255, "first_sync": {"process_start_s": 6.07, "first_sync_done_s": 182.61, "full_sync_count": 2.0, "full_sync_sum_s": 172.479027145}, "hold": {"errors": 0, "first_error_s": null, "last_error_s": null, "error_kinds": [], "ok": 1492, "connections": 1}, "fresh": {"errors": 0, "first_error_s": null, "last_error_s": null, "error_kinds": [], "ok": 1488, "connections": 1488}, "settle_s": 7.6}
+17:52:27 restart-nftables after {"behaviour": {"affinity_clientip_distinct_backends": 1, "affinity_errors": 0, "no_affinity_distinct_backends": 3, "no_affinity_errors": 0, "nodeport_local_worker": "200", "nodeport_local_controlplane": "000", "nodeport_cluster_worker": "200", "nodeport_cluster_controlplane": "200", "nodeport_cluster_localhost_in_worker": "000"}, "leftovers": {"iptables_save_lines": 45, "iptables_rules": 13, "iptables_kube_rules": 3, "nft_table_lines": 55230, "nft_chains": 10029, "nft_rules": 10046, "nft_set_map_elements": 20028, "ipvs_virtual_servers": 0, "ipvs_real_servers": 0, "ipset_entries": 0, "kube_ipvs0_addresses": 0, "kube_ipvs0_link": false, "ipsets": ["KUBE-6-CLUSTER-IP", "KUBE-6-EXTERNAL-IP", "KUBE-6-EXTERNAL-IP-LOCAL", "KUBE-6-HEALTH-CHECK-NODE-PORT", "KUBE-6-IPVS-IPS", "KUBE-6-LOAD-BALANCER", "KUBE-6-LOAD-BALANCER-FW", "KUBE-6-LOAD-BALANCER-LOCAL", "KUBE-6-LOAD-BALANCER-SOURCE-CID", "KUBE-6-LOAD-BALANCER-SOURCE-IP", "KUBE-6-LOOP-BACK", "KUBE-6-NODE-PORT-LOCAL-SCTP-HAS", "KUBE-6-NODE-PORT-LOCAL-TCP", "KUBE-6-NODE-PORT-LOCAL-UDP", "KUBE-6-NODE-PORT-SCTP-HASH", "KUBE-6-NODE-PORT-TCP", "KUBE-6-NODE-PORT-UDP"]}}
+17:52:50   rollback: ipvs rolled out in 3.1s
+17:53:53   rollback: first sync {'process_start_s': 2.31, 'first_sync_done_s': 65.28, 'full_sync_count': 0, 'full_sync_sum_s': 0}
+17:57:40 rollback {"mode": "ipvs", "rollout_seconds": 3.127848838, "first_sync": {"process_start_s": 2.31, "first_sync_done_s": 65.28, "full_sync_count": 0, "full_sync_sum_s": 0}, "hold": {"errors": 0, "first_error_s": null, "last_error_s": null, "error_kinds": [], "ok": 1492, "connections": 1}, "fresh": {"errors": 3, "first_error_s": 3.316, "last_error_s": 5.718, "error_kinds": ["i/o timeout"], "ok": 1470, "connections": 1470}, "settle_s": 7.6}
+17:57:40 rollback after {"behaviour": {"affinity_clientip_distinct_backends": 1, "affinity_errors": 0, "no_affinity_distinct_backends": 3, "no_affinity_errors": 0, "nodeport_local_worker": "200", "nodeport_local_controlplane": "000", "nodeport_cluster_worker": "200", "nodeport_cluster_controlplane": "200", "nodeport_cluster_localhost_in_worker": "000"}, "leftovers": {"iptables_save_lines": 87, "iptables_rules": 44, "iptables_kube_rules": 34, "nft_table_lines": 0, "nft_chains": 0, "nft_rules": null, "ipvs_virtual_servers": 10012, "ipvs_real_servers": 30031, "ipset_entries": 20027, "kube_ipvs0_addresses": 10006, "kube_ipvs0_link": true, "ipsets": ["KUBE-6-CLUSTER-IP", "KUBE-6-EXTERNAL-IP", "KUBE-6-EXTERNAL-IP-LOCAL", "KUBE-6-HEALTH-CHECK-NODE-PORT", "KUBE-6-IPVS-IPS", "KUBE-6-LOAD-BALANCER", "KUBE-6-LOAD-BALANCER-FW", "KUBE-6-LOAD-BALANCER-LOCAL", "KUBE-6-LOAD-BALANCER-SOURCE-CID", "KUBE-6-LOAD-BALANCER-SOURCE-IP", "KUBE-6-LOOP-BACK", "KUBE-6-NODE-PORT-LOCAL-SCTP-HAS", "KUBE-6-NODE-PORT-LOCAL-TCP", "KUBE-6-NODE-PORT-LOCAL-UDP", "KUBE-6-NODE-PORT-SCTP-HASH", "KUBE-6-NODE-PORT-TCP", "KUBE-6-NODE-PORT-UDP", "KUBE-CLUSTER-IP", "KUBE-EXTERNAL-IP", "KUBE-EXTERNAL-IP-LOCAL", "KUBE-HEALTH-CHECK-NODE-PORT", "KUBE-IPVS-IPS", "KUBE-LOAD-BALANCER", "KUBE-LOAD-BALANCER-FW", "KUBE-LOAD-BALANCER-LOCAL", "KUBE-LOAD-BALANCER-SOURCE-CIDR", "KUBE-LOAD-BALANCER-SOURCE-IP", "KUBE-LOOP-BACK", "KUBE-NODE-PORT-LOCAL-SCTP-HASH", "KUBE-NODE-PORT-LOCAL-TCP", "KUBE-NODE-PORT-LOCAL-UDP", "KUBE-NODE-PORT-SCTP-HASH", "KUBE-NODE-POR
+17:58:26 gate off {"pods": [["kube-proxy-648wv", [{"terminated": {"containerID": "containerd://1cf7b75f1319ab480ce8e0971f18266bde5a047e27343946ff7b0b885aee690c", "exitCode": 1, "finishedAt": "2026-12-03T17:58:19Z", "reason": "Error", "startedAt": "2026-12-03T17:58:19Z"}}], [3]]], "existing_service_while_crashlooping": [{"backends": {"backend-599c6f459c-g2l96": 6, "backend-599c6f459c-j7cmr": 7, "backend-599c6f459c-tvnv4": 7}, "distinct": 3, "errors": 0}]}
+17:58:29 done
+=== 2026-12-03T17:58:29+00:00 migrate iptables -> nftables
+Creating cluster "kpm" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+ • Waiting ≤ 3m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 3m0s for control-plane = Ready ⏳
+ • Ready after 11s 💚
+Set kubectl context to "kind-kpm"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kpm
+
+Thanks for using kind! 😊
+Image: "probe:local" with ID "sha256:46080d57c8fafe643b72e44936d125660ad2e57556082bfbea86f1073c32490d" not yet present on node "kpm-worker", loading...
+Image: "probe:local" with ID "sha256:46080d57c8fafe643b72e44936d125660ad2e57556082bfbea86f1073c32490d" not yet present on node "kpm-control-plane", loading...
+namespace/bench created
+deployment.apps/backend created
+pod/client created
+pod/client-base created
+pod/client-rate created
+Waiting for deployment "backend" rollout to finish: 0 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 1 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 2 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 3 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 4 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 5 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 6 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 7 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 8 of 10 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 9 of 10 updated replicas are available...
+deployment "backend" successfully rolled out
+pod/client condition met
+pod/client-base condition met
+pod/client-rate condition met
+daemon set "kube-proxy" successfully rolled out
+I1203 17:59:23.136735       1 server_linux.go:144] "Using iptables Proxier"
+I1203 17:59:23.143538       1 proxier.go:231] "Setting route_localnet=1 to allow node-ports on localhost; to change this either disable iptables.localhostNodePorts (--iptables-localhost-nodeports) or set nodePortAddresses (--nodeport-addresses) to filter loopback addresses" ipFamily="IPv4"
+cluster ready (iptables)
+18:00:04 creating 10000 Services and the test Services
+18:02:33 before {"behaviour": {"affinity_clientip_distinct_backends": 1, "affinity_errors": 0, "no_affinity_distinct_backends": 3, "no_affinity_errors": 0, "nodeport_local_worker": "200", "nodeport_local_controlplane": "000", "nodeport_cluster_worker": "200", "nodeport_cluster_controlplane": "200", "nodeport_cluster_localhost_in_worker": "200"}, "leftovers": {"iptables_save_lines": 150196, "iptables_rules": 110122, "iptables_kube_rules": 110112, "nft_table_lines": 0, "nft_chains": 0, "nft_rules": null, "ipvs_virtual_servers": 0, "ipvs_real_servers": 0, "ipset_entries": 0, "kube_ipvs0_addresses": 0, "kube_ipvs0_link": false, "ipsets": []}}
+18:02:57   restart-iptables: iptables rolled out in 3.6s
+18:11:15   restart-iptables: first sync {'process_start_s': 2.79, 'first_sync_done_s': 501.32, 'full_sync_count': 2.0, 'full_sync_sum_s': 492.960223207}
+18:11:31 restart-iptables {"mode": "iptables", "rollout_seconds": 3.615964869, "first_sync": {"process_start_s": 2.79, "first_sync_done_s": 501.32, "full_sync_count": 2.0, "full_sync_sum_s": 492.960223207}, "hold": {"errors": 0, "first_error_s": null, "last_error_s": null, "error_kinds": [], "ok": 1488, "connections": 1}, "fresh": {"errors": 0, "first_error_s": null, "last_error_s": null, "error_kinds": [], "ok": 1482, "connections": 1482}, "settle_s": 8.8}
+18:11:31 restart-iptables after {"behaviour": {"affinity_clientip_distinct_backends": 1, "affinity_errors": 0, "no_affinity_distinct_backends": 3, "no_affinity_errors": 0, "nodeport_local_worker": "200", "nodeport_local_controlplane": "000", "nodeport_cluster_worker": "200", "nodeport_cluster_controlplane": "200", "nodeport_cluster_localhost_in_worker": "200"}, "leftovers": {"iptables_save_lines": 150196, "iptables_rules": 110122, "iptables_kube_rules": 110112, "nft_table_lines": 0, "nft_chains": 0, "nft_rules": null, "ipvs_virtual_servers": 0, "ipvs_real_servers": 0, "ipset_entries": 0, "kube_ipvs0_addresses": 0, "kube_ipvs0_link": false, "ipsets": []}}
+18:11:54   switch: nftables rolled out in 2.7s
+18:16:19   switch: first sync {'process_start_s': 1.87, 'first_sync_done_s': 267.65, 'full_sync_count': 2.0, 'full_sync_sum_s': 112.399244654}
+18:16:57 switch {"mode": "nftables", "rollout_seconds": 2.670437797, "first_sync": {"process_start_s": 1.87, "first_sync_done_s": 267.65, "full_sync_count": 2.0, "full_sync_sum_s": 112.399244654}, "hold": {"errors": 0, "first_error_s": null, "last_error_s": null, "error_kinds": [], "ok": 1489, "connections": 1}, "fresh": {"errors": 226, "first_error_s": 5.573, "last_error_s": 266.946, "error_kinds": ["i/o timeout", "network is unreachable"], "ok": 186, "connections": 186}, "settle_s": 7.7}
+18:16:57 switch after {"behaviour": {"affinity_clientip_distinct_backends": 1, "affinity_errors": 0, "no_affinity_distinct_backends": 3, "no_affinity_errors": 0, "nodeport_local_worker": "200", "nodeport_local_controlplane": "000", "nodeport_cluster_worker": "200", "nodeport_cluster_controlplane": "200", "nodeport_cluster_localhost_in_worker": "000"}, "leftovers": {"iptables_save_lines": 45, "iptables_rules": 13, "iptables_kube_rules": 3, "nft_table_lines": 55230, "nft_chains": 10029, "nft_rules": 10046, "nft_set_map_elements": 20028, "ipvs_virtual_servers": 0, "ipvs_real_servers": 0, "ipset_entries": 0, "kube_ipvs0_addresses": 0, "kube_ipvs0_link": false, "ipsets": []}}
+18:17:21   restart-nftables: nftables rolled out in 4.6s
+18:20:26   restart-nftables: first sync {'process_start_s': 3.66, 'first_sync_done_s': 189.21, 'full_sync_count': 1.0, 'full_sync_sum_s': 181.047841887}
+18:22:23 restart-nftables {"mode": "nftables", "rollout_seconds": 4.612572338, "first_sync": {"process_start_s": 3.66, "first_sync_done_s": 189.21, "full_sync_count": 1.0, "full_sync_sum_s": 181.047841887}, "hold": {"errors": 0, "first_error_s": null, "last_error_s": null, "error_kinds": [], "ok": 1487, "connections": 1}, "fresh": {"errors": 0, "first_error_s": null, "last_error_s": null, "error_kinds": [], "ok": 1481, "connections": 1481}, "settle_s": 7.6}
+18:22:23 restart-nftables after {"behaviour": {"affinity_clientip_distinct_backends": 1, "affinity_errors": 0, "no_affinity_distinct_backends": 3, "no_affinity_errors": 0, "nodeport_local_worker": "200", "nodeport_local_controlplane": "000", "nodeport_cluster_worker": "200", "nodeport_cluster_controlplane": "200", "nodeport_cluster_localhost_in_worker": "000"}, "leftovers": {"iptables_save_lines": 45, "iptables_rules": 13, "iptables_kube_rules": 3, "nft_table_lines": 55230, "nft_chains": 10029, "nft_rules": 10046, "nft_set_map_elements": 20028, "ipvs_virtual_servers": 0, "ipvs_real_servers": 0, "ipset_entries": 0, "kube_ipvs0_addresses": 0, "kube_ipvs0_link": false, "ipsets": []}}
+18:22:46   rollback: iptables rolled out in 2.8s
+18:31:13   rollback: first sync {'process_start_s': 0.86, 'first_sync_done_s': 509.13, 'full_sync_count': 2.0, 'full_sync_sum_s': 505.27818056499996}
+18:31:28 rollback {"mode": "iptables", "rollout_seconds": 2.784467862, "first_sync": {"process_start_s": 0.86, "first_sync_done_s": 509.13, "full_sync_count": 2.0, "full_sync_sum_s": 505.27818056499996}, "hold": {"errors": 0, "first_error_s": null, "last_error_s": null, "error_kinds": [], "ok": 1488, "connections": 1}, "fresh": {"errors": 240, "first_error_s": 1.969, "last_error_s": 280.144, "error_kinds": ["i/o timeout", "network is unreachable"], "ok": 108, "connections": 108}, "settle_s": 7.7}
+18:31:28 rollback after {"behaviour": {"affinity_clientip_distinct_backends": 1, "affinity_errors": 0, "no_affinity_distinct_backends": 3, "no_affinity_errors": 0, "nodeport_local_worker": "200", "nodeport_local_controlplane": "000", "nodeport_cluster_worker": "200", "nodeport_cluster_controlplane": "200", "nodeport_cluster_localhost_in_worker": "200"}, "leftovers": {"iptables_save_lines": 150196, "iptables_rules": 110122, "iptables_kube_rules": 110112, "nft_table_lines": 0, "nft_chains": 0, "nft_rules": null, "ipvs_virtual_servers": 0, "ipvs_real_servers": 0, "ipset_entries": 0, "kube_ipvs0_addresses": 0, "kube_ipvs0_link": false, "ipsets": []}}
+18:31:28 done
+Deleting cluster "kpm" ...
+Deleted nodes: ["kpm-worker" "kpm-control-plane"]
+=== 2026-12-03T18:31:30+00:00 all done

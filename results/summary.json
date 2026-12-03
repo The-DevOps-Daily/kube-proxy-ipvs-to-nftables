@@ -1,0 +1,864 @@
+{
+ "stamp": "a61795583b712db4",
+ "rounds": [
+  1,
+  2
+ ],
+ "rows": [
+  {
+   "mode": "iptables",
+   "services": 1000,
+   "rounds": 2,
+   "connect_p50_us": 206.0,
+   "connect_p90_us": 362.10000000000036,
+   "connect_p99_us": 946.0100000000002,
+   "connect_p50_us_per_round": [
+    206.0,
+    206.0
+   ],
+   "podip_p50_us": 222.0,
+   "podip_p99_us": 1120.4200000000092,
+   "connect_errors": 0,
+   "rate_rps_per_round": [
+    6901,
+    5715
+   ],
+   "rate_errors": 0,
+   "rate_error_kinds": {},
+   "program_trials": 30,
+   "program_failed": 0,
+   "program_p50_ms": 134.185889,
+   "program_p90_ms": 164.69394690000001,
+   "program_max_ms": 179.528425,
+   "program_api_p50_ms": 15.532613000000001,
+   "newsvc_trials": 10,
+   "newsvc_failed": 0,
+   "newsvc_p50_ms": 1304.311119,
+   "newsvc_max_ms": 1596.440791,
+   "churn_program_trials": 18,
+   "churn_program_failed": 0,
+   "churn_program_p50_ms": 859.3420699999999,
+   "churn_program_max_ms": 1443.764369,
+   "sentinel_ms_per_round": [
+    1305.364656,
+    972.598961
+   ],
+   "bulk_api_seconds_per_round": [
+    6.6,
+    7.9
+   ],
+   "bulk_cpu_seconds_per_round": [
+    2.04,
+    2.25
+   ],
+   "churn_process_share_per_round": [
+    0.33,
+    0.33
+   ],
+   "container_mib_per_round": [
+    36,
+    37
+   ],
+   "idle_millicores_per_round": [
+    0,
+    1
+   ],
+   "rss_mib_per_round": [
+    58,
+    59
+   ],
+   "churn_patches": 2540,
+   "churn_patch_errors": 0,
+   "churn_millicores_per_round": [
+    165,
+    163
+   ],
+   "churn_syncs_per_round": [
+    54,
+    54
+   ],
+   "churn_sync_p50_ms_per_round": [
+    197.1,
+    195.9
+   ],
+   "churn_sync_p95_ms_per_round": [
+    422.4,
+    422.4
+   ],
+   "rules": {
+    "iptables_save_lines": 15132,
+    "iptables_rules": 11073,
+    "iptables_kube_rules": 11063,
+    "nft_table_lines": 0,
+    "nft_chains": 0,
+    "nft_rules": null,
+    "ipvs_virtual_servers": 0,
+    "ipvs_real_servers": 0,
+    "ipset_entries": 0,
+    "kube_ipvs0_addresses": 0
+   },
+   "rules_per_round_equal": true
+  },
+  {
+   "mode": "iptables",
+   "services": 5000,
+   "rounds": 2,
+   "connect_p50_us": 325.5,
+   "connect_p90_us": 535.2000000000007,
+   "connect_p99_us": 1281.320000000007,
+   "connect_p50_us_per_round": [
+    331.0,
+    321.0
+   ],
+   "podip_p50_us": 434.0,
+   "podip_p99_us": 2222.01,
+   "connect_errors": 0,
+   "rate_rps_per_round": [
+    5957,
+    5210
+   ],
+   "rate_errors": 0,
+   "rate_error_kinds": {},
+   "program_trials": 30,
+   "program_failed": 0,
+   "program_p50_ms": 1214.843092,
+   "program_p90_ms": 2414.9783033,
+   "program_max_ms": 2679.790773,
+   "program_api_p50_ms": 16.4085805,
+   "newsvc_trials": 10,
+   "newsvc_failed": 0,
+   "newsvc_p50_ms": 2712.8253595,
+   "newsvc_max_ms": 4618.802318,
+   "churn_program_trials": 16,
+   "churn_program_failed": 0,
+   "churn_program_p50_ms": 1578.3775965,
+   "churn_program_max_ms": 2744.478089,
+   "sentinel_ms_per_round": [
+    2304.77128,
+    2077.345882
+   ],
+   "bulk_api_seconds_per_round": [
+    33.4,
+    48.9
+   ],
+   "bulk_cpu_seconds_per_round": [
+    17.34,
+    24.07
+   ],
+   "churn_process_share_per_round": [
+    0.21,
+    0.25
+   ],
+   "container_mib_per_round": [
+    121,
+    129
+   ],
+   "idle_millicores_per_round": [
+    1,
+    1
+   ],
+   "rss_mib_per_round": [
+    106,
+    114
+   ],
+   "churn_patches": 2500,
+   "churn_patch_errors": 0,
+   "churn_millicores_per_round": [
+    515,
+    565
+   ],
+   "churn_syncs_per_round": [
+    33,
+    31
+   ],
+   "churn_sync_p50_ms_per_round": [
+    803.3,
+    872.7
+   ],
+   "churn_sync_p95_ms_per_round": [
+    2406.4,
+    2508.8
+   ],
+   "rules": {
+    "iptables_save_lines": 75582,
+    "iptables_rules": 55403,
+    "iptables_kube_rules": 55393,
+    "nft_table_lines": 0,
+    "nft_chains": 0,
+    "nft_rules": null,
+    "ipvs_virtual_servers": 0,
+    "ipvs_real_servers": 0,
+    "ipset_entries": 0,
+    "kube_ipvs0_addresses": 0
+   },
+   "rules_per_round_equal": true
+  },
+  {
+   "mode": "iptables",
+   "services": 10000,
+   "rounds": 2,
+   "connect_p50_us": 453.0,
+   "connect_p90_us": 746.0,
+   "connect_p99_us": 1789.370000000008,
+   "connect_p50_us_per_round": [
+    429.0,
+    484.0
+   ],
+   "podip_p50_us": 662.0,
+   "podip_p99_us": 5000.0,
+   "connect_errors": 0,
+   "rate_rps_per_round": [
+    5132,
+    4075
+   ],
+   "rate_errors": 0,
+   "rate_error_kinds": {},
+   "program_trials": 30,
+   "program_failed": 0,
+   "program_p50_ms": 3359.5712940000003,
+   "program_p90_ms": 5789.7916421,
+   "program_max_ms": 6592.190811,
+   "program_api_p50_ms": 15.762913999999999,
+   "newsvc_trials": 10,
+   "newsvc_failed": 0,
+   "newsvc_p50_ms": 6195.997988,
+   "newsvc_max_ms": 9701.576154,
+   "churn_program_trials": 11,
+   "churn_program_failed": 0,
+   "churn_program_p50_ms": 5588.296645,
+   "churn_program_max_ms": 7117.609317,
+   "sentinel_ms_per_round": [
+    4289.109927,
+    3858.512426
+   ],
+   "bulk_api_seconds_per_round": [
+    63.6,
+    75.1
+   ],
+   "bulk_cpu_seconds_per_round": [
+    51.13,
+    60.23
+   ],
+   "churn_process_share_per_round": [
+    0.14,
+    0.17
+   ],
+   "container_mib_per_round": [
+    238,
+    231
+   ],
+   "idle_millicores_per_round": [
+    1,
+    9
+   ],
+   "rss_mib_per_round": [
+    178,
+    171
+   ],
+   "churn_patches": 2480,
+   "churn_patch_errors": 0,
+   "churn_millicores_per_round": [
+    798,
+    842
+   ],
+   "churn_syncs_per_round": [
+    17,
+    14
+   ],
+   "churn_sync_p50_ms_per_round": [
+    3208.5,
+    3242.7
+   ],
+   "churn_sync_p95_ms_per_round": [
+    6451.2,
+    6758.4
+   ],
+   "rules": {
+    "iptables_save_lines": 151017,
+    "iptables_rules": 110722,
+    "iptables_kube_rules": 110712,
+    "nft_table_lines": 0,
+    "nft_chains": 0,
+    "nft_rules": null,
+    "ipvs_virtual_servers": 0,
+    "ipvs_real_servers": 0,
+    "ipset_entries": 0,
+    "kube_ipvs0_addresses": 0
+   },
+   "rules_per_round_equal": true
+  },
+  {
+   "mode": "ipvs",
+   "services": 1000,
+   "rounds": 2,
+   "connect_p50_us": 195.0,
+   "connect_p90_us": 348.0,
+   "connect_p99_us": 773.0400000000009,
+   "connect_p50_us_per_round": [
+    189.0,
+    202.0
+   ],
+   "podip_p50_us": 178.0,
+   "podip_p99_us": 1037.1600000000035,
+   "connect_errors": 0,
+   "rate_rps_per_round": [
+    4752,
+    6021
+   ],
+   "rate_errors": 8,
+   "rate_error_kinds": {
+    "context deadline exceeded (Client.Timeout exceeded while awaiting headers)": 8
+   },
+   "program_trials": 30,
+   "program_failed": 0,
+   "program_p50_ms": 231.8571345,
+   "program_p90_ms": 394.6911453,
+   "program_max_ms": 464.406475,
+   "program_api_p50_ms": 16.149625999999998,
+   "newsvc_trials": 10,
+   "newsvc_failed": 0,
+   "newsvc_p50_ms": 696.3383140000001,
+   "newsvc_max_ms": 934.585735,
+   "churn_program_trials": 18,
+   "churn_program_failed": 0,
+   "churn_program_p50_ms": 624.4309215,
+   "churn_program_max_ms": 959.458363,
+   "sentinel_ms_per_round": [
+    1974.000868,
+    1635.04174
+   ],
+   "bulk_api_seconds_per_round": [
+    8.3,
+    8.7
+   ],
+   "bulk_cpu_seconds_per_round": [
+    10.81,
+    10.73
+   ],
+   "churn_process_share_per_round": [
+    0.7,
+    0.71
+   ],
+   "container_mib_per_round": [
+    30,
+    30
+   ],
+   "idle_millicores_per_round": [
+    19,
+    20
+   ],
+   "rss_mib_per_round": [
+    63,
+    63
+   ],
+   "churn_patches": 2440,
+   "churn_patch_errors": 0,
+   "churn_millicores_per_round": [
+    1117,
+    1109
+   ],
+   "churn_syncs_per_round": [
+    116,
+    111
+   ],
+   "churn_sync_p50_ms_per_round": [
+    587.3,
+    641.8
+   ],
+   "churn_sync_p95_ms_per_round": [
+    980.3,
+    992.1
+   ],
+   "rules": {
+    "iptables_save_lines": 85,
+    "iptables_rules": 42,
+    "iptables_kube_rules": 32,
+    "nft_table_lines": 0,
+    "nft_chains": 0,
+    "nft_rules": null,
+    "ipvs_virtual_servers": 1005,
+    "ipvs_real_servers": 3010,
+    "ipset_entries": 2018,
+    "kube_ipvs0_addresses": 1003
+   },
+   "rules_per_round_equal": true
+  },
+  {
+   "mode": "ipvs",
+   "services": 5000,
+   "rounds": 2,
+   "connect_p50_us": 209.0,
+   "connect_p90_us": 340.0,
+   "connect_p99_us": 637.0700000000015,
+   "connect_p50_us_per_round": [
+    203.0,
+    214.0
+   ],
+   "podip_p50_us": 186.0,
+   "podip_p99_us": 695.0700000000015,
+   "connect_errors": 0,
+   "rate_rps_per_round": [
+    6068,
+    4606
+   ],
+   "rate_errors": 4,
+   "rate_error_kinds": {
+    "context deadline exceeded (Client.Timeout exceeded while awaiting headers)": 4
+   },
+   "program_trials": 30,
+   "program_failed": 0,
+   "program_p50_ms": 610.827234,
+   "program_p90_ms": 1301.0174405000002,
+   "program_max_ms": 1898.748984,
+   "program_api_p50_ms": 18.7085495,
+   "newsvc_trials": 10,
+   "newsvc_failed": 0,
+   "newsvc_p50_ms": 2127.0413415000003,
+   "newsvc_max_ms": 2363.827811,
+   "churn_program_trials": 16,
+   "churn_program_failed": 0,
+   "churn_program_p50_ms": 1380.2820325,
+   "churn_program_max_ms": 2514.250255,
+   "sentinel_ms_per_round": [
+    3288.218846,
+    2795.777446
+   ],
+   "bulk_api_seconds_per_round": [
+    40.4,
+    58.4
+   ],
+   "bulk_cpu_seconds_per_round": [
+    46.24,
+    62.75
+   ],
+   "churn_process_share_per_round": [
+    0.87,
+    0.87
+   ],
+   "container_mib_per_round": [
+    73,
+    71
+   ],
+   "idle_millicores_per_round": [
+    61,
+    80
+   ],
+   "rss_mib_per_round": [
+    103,
+    103
+   ],
+   "churn_patches": 2440,
+   "churn_patch_errors": 0,
+   "churn_millicores_per_round": [
+    1287,
+    1288
+   ],
+   "churn_syncs_per_round": [
+    43,
+    38
+   ],
+   "churn_sync_p50_ms_per_round": [
+    1511.0,
+    1568.0
+   ],
+   "churn_sync_p95_ms_per_round": [
+    1994.3,
+    3123.2
+   ],
+   "rules": {
+    "iptables_save_lines": 85,
+    "iptables_rules": 42,
+    "iptables_kube_rules": 32,
+    "nft_table_lines": 0,
+    "nft_chains": 0,
+    "nft_rules": null,
+    "ipvs_virtual_servers": 5035,
+    "ipvs_real_servers": 15102,
+    "ipset_entries": 10078,
+    "kube_ipvs0_addresses": 5033
+   },
+   "rules_per_round_equal": false
+  },
+  {
+   "mode": "ipvs",
+   "services": 10000,
+   "rounds": 2,
+   "connect_p50_us": 279.0,
+   "connect_p90_us": 731.0,
+   "connect_p99_us": 5807.090000000002,
+   "connect_p50_us_per_round": [
+    284.0,
+    274.0
+   ],
+   "podip_p50_us": 235.0,
+   "podip_p99_us": 3132.91000000002,
+   "connect_errors": 0,
+   "rate_rps_per_round": [
+    5090,
+    4324
+   ],
+   "rate_errors": 15,
+   "rate_error_kinds": {
+    "context deadline exceeded (Client.Timeout exceeded while awaiting headers)": 15
+   },
+   "program_trials": 30,
+   "program_failed": 0,
+   "program_p50_ms": 2727.122654,
+   "program_p90_ms": 4955.0717354,
+   "program_max_ms": 8306.500632,
+   "program_api_p50_ms": 15.706251,
+   "newsvc_trials": 10,
+   "newsvc_failed": 0,
+   "newsvc_p50_ms": 4261.588414,
+   "newsvc_max_ms": 6838.923848,
+   "churn_program_trials": 15,
+   "churn_program_failed": 0,
+   "churn_program_p50_ms": 2579.545528,
+   "churn_program_max_ms": 4575.436502,
+   "sentinel_ms_per_round": [
+    10828.08837,
+    7458.222688
+   ],
+   "bulk_api_seconds_per_round": [
+    65.2,
+    68.8
+   ],
+   "bulk_cpu_seconds_per_round": [
+    76.1,
+    79.31
+   ],
+   "churn_process_share_per_round": [
+    0.91,
+    0.92
+   ],
+   "container_mib_per_round": [
+    118,
+    122
+   ],
+   "idle_millicores_per_round": [
+    130,
+    159
+   ],
+   "rss_mib_per_round": [
+    148,
+    152
+   ],
+   "churn_patches": 2740,
+   "churn_patch_errors": 0,
+   "churn_millicores_per_round": [
+    1323,
+    1339
+   ],
+   "churn_syncs_per_round": [
+    26,
+    22
+   ],
+   "churn_sync_p50_ms_per_round": [
+    2986.7,
+    3072.0
+   ],
+   "churn_sync_p95_ms_per_round": [
+    3985.1,
+    6690.1
+   ],
+   "rules": {
+    "iptables_save_lines": 85,
+    "iptables_rules": 42,
+    "iptables_kube_rules": 32,
+    "nft_table_lines": 0,
+    "nft_chains": 0,
+    "nft_rules": null,
+    "ipvs_virtual_servers": 10064,
+    "ipvs_real_servers": 30187,
+    "ipset_entries": 20136,
+    "kube_ipvs0_addresses": 10062
+   },
+   "rules_per_round_equal": true
+  },
+  {
+   "mode": "nftables",
+   "services": 1000,
+   "rounds": 2,
+   "connect_p50_us": 174.0,
+   "connect_p90_us": 341.10000000000036,
+   "connect_p99_us": 1004.230000000005,
+   "connect_p50_us_per_round": [
+    188.0,
+    162.0
+   ],
+   "podip_p50_us": 162.0,
+   "podip_p99_us": 700.1300000000028,
+   "connect_errors": 0,
+   "rate_rps_per_round": [
+    7658,
+    7587
+   ],
+   "rate_errors": 0,
+   "rate_error_kinds": {},
+   "program_trials": 30,
+   "program_failed": 0,
+   "program_p50_ms": 59.873105499999994,
+   "program_p90_ms": 71.3163633,
+   "program_max_ms": 224.954932,
+   "program_api_p50_ms": 16.5059125,
+   "newsvc_trials": 10,
+   "newsvc_failed": 0,
+   "newsvc_p50_ms": 1092.033721,
+   "newsvc_max_ms": 1121.602928,
+   "churn_program_trials": 20,
+   "churn_program_failed": 0,
+   "churn_program_p50_ms": 334.5134455,
+   "churn_program_max_ms": 398.713828,
+   "sentinel_ms_per_round": [
+    414.059545,
+    434.434496
+   ],
+   "bulk_api_seconds_per_round": [
+    7.8,
+    8.9
+   ],
+   "bulk_cpu_seconds_per_round": [
+    1.56,
+    1.8
+   ],
+   "churn_process_share_per_round": [
+    0.67,
+    0.66
+   ],
+   "container_mib_per_round": [
+    29,
+    29
+   ],
+   "idle_millicores_per_round": [
+    0,
+    0
+   ],
+   "rss_mib_per_round": [
+    60,
+    60
+   ],
+   "churn_patches": 2560,
+   "churn_patch_errors": 0,
+   "churn_millicores_per_round": [
+    86,
+    76
+   ],
+   "churn_syncs_per_round": [
+    61,
+    61
+   ],
+   "churn_sync_p50_ms_per_round": [
+    88.7,
+    62.5
+   ],
+   "churn_sync_p95_ms_per_round": [
+    125.3,
+    121.3
+   ],
+   "rules": {
+    "iptables_save_lines": 45,
+    "iptables_rules": 13,
+    "iptables_kube_rules": 3,
+    "nft_table_lines": 5656,
+    "nft_chains": 1020,
+    "nft_rules": 1027,
+    "nft_set_map_elements": 2019,
+    "ipvs_virtual_servers": 0,
+    "ipvs_real_servers": 0,
+    "ipset_entries": 0,
+    "kube_ipvs0_addresses": 0
+   },
+   "rules_per_round_equal": true
+  },
+  {
+   "mode": "nftables",
+   "services": 5000,
+   "rounds": 2,
+   "connect_p50_us": 184.0,
+   "connect_p90_us": 437.0,
+   "connect_p99_us": 3075.7200000000157,
+   "connect_p50_us_per_round": [
+    175.0,
+    194.0
+   ],
+   "podip_p50_us": 175.0,
+   "podip_p99_us": 1650.7300000000378,
+   "connect_errors": 0,
+   "rate_rps_per_round": [
+    5759,
+    5389
+   ],
+   "rate_errors": 0,
+   "rate_error_kinds": {},
+   "program_trials": 30,
+   "program_failed": 0,
+   "program_p50_ms": 231.22652449999998,
+   "program_p90_ms": 273.0940095,
+   "program_max_ms": 309.156929,
+   "program_api_p50_ms": 15.7719925,
+   "newsvc_trials": 10,
+   "newsvc_failed": 0,
+   "newsvc_p50_ms": 1440.2460755000002,
+   "newsvc_max_ms": 1621.219367,
+   "churn_program_trials": 19,
+   "churn_program_failed": 0,
+   "churn_program_p50_ms": 531.931381,
+   "churn_program_max_ms": 1532.763879,
+   "sentinel_ms_per_round": [
+    1063.478463,
+    1712.39576
+   ],
+   "bulk_api_seconds_per_round": [
+    40.5,
+    47.1
+   ],
+   "bulk_cpu_seconds_per_round": [
+    13.63,
+    16.01
+   ],
+   "churn_process_share_per_round": [
+    0.7,
+    0.7
+   ],
+   "container_mib_per_round": [
+    81,
+    81
+   ],
+   "idle_millicores_per_round": [
+    0,
+    1
+   ],
+   "rss_mib_per_round": [
+    106,
+    106
+   ],
+   "churn_patches": 2600,
+   "churn_patch_errors": 0,
+   "churn_millicores_per_round": [
+    286,
+    293
+   ],
+   "churn_syncs_per_round": [
+    52,
+    47
+   ],
+   "churn_sync_p50_ms_per_round": [
+    357.2,
+    378.3
+   ],
+   "churn_sync_p95_ms_per_round": [
+    496.5,
+    498.6
+   ],
+   "rules": {
+    "iptables_save_lines": 45,
+    "iptables_rules": 13,
+    "iptables_kube_rules": 3,
+    "nft_table_lines": 27826,
+    "nft_chains": 5051,
+    "nft_rules": 5058,
+    "nft_set_map_elements": 10081,
+    "ipvs_virtual_servers": 0,
+    "ipvs_real_servers": 0,
+    "ipset_entries": 0,
+    "kube_ipvs0_addresses": 0
+   },
+   "rules_per_round_equal": true
+  },
+  {
+   "mode": "nftables",
+   "services": 10000,
+   "rounds": 2,
+   "connect_p50_us": 184.0,
+   "connect_p90_us": 429.0,
+   "connect_p99_us": 2268.46000000001,
+   "connect_p50_us_per_round": [
+    182.0,
+    187.0
+   ],
+   "podip_p50_us": 171.0,
+   "podip_p99_us": 1780.370000000008,
+   "connect_errors": 0,
+   "rate_rps_per_round": [
+    7041,
+    6632
+   ],
+   "rate_errors": 0,
+   "rate_error_kinds": {},
+   "program_trials": 30,
+   "program_failed": 0,
+   "program_p50_ms": 516.9728155,
+   "program_p90_ms": 646.4440873,
+   "program_max_ms": 1552.022269,
+   "program_api_p50_ms": 14.935098499999999,
+   "newsvc_trials": 10,
+   "newsvc_failed": 0,
+   "newsvc_p50_ms": 1918.784072,
+   "newsvc_max_ms": 2342.337713,
+   "churn_program_trials": 17,
+   "churn_program_failed": 0,
+   "churn_program_p50_ms": 1124.015049,
+   "churn_program_max_ms": 2447.376826,
+   "sentinel_ms_per_round": [
+    3769.081315,
+    2304.807884
+   ],
+   "bulk_api_seconds_per_round": [
+    65.6,
+    67.0
+   ],
+   "bulk_cpu_seconds_per_round": [
+    39.49,
+    40.76
+   ],
+   "churn_process_share_per_round": [
+    0.64,
+    0.64
+   ],
+   "container_mib_per_round": [
+    140,
+    138
+   ],
+   "idle_millicores_per_round": [
+    0,
+    0
+   ],
+   "rss_mib_per_round": [
+    158,
+    156
+   ],
+   "churn_patches": 2480,
+   "churn_patch_errors": 0,
+   "churn_millicores_per_round": [
+    483,
+    510
+   ],
+   "churn_syncs_per_round": [
+    37,
+    37
+   ],
+   "churn_sync_p50_ms_per_round": [
+    768.0,
+    775.5
+   ],
+   "churn_sync_p95_ms_per_round": [
+    998.4,
+    1100.8
+   ],
+   "rules": {
+    "iptables_save_lines": 45,
+    "iptables_rules": 13,
+    "iptables_kube_rules": 3,
+    "nft_table_lines": 55497,
+    "nft_chains": 10082,
+    "nft_rules": 10089,
+    "nft_set_map_elements": 20143,
+    "ipvs_virtual_servers": 0,
+    "ipvs_real_servers": 0,
+    "ipset_entries": 0,
+    "kube_ipvs0_addresses": 0
+   },
+   "rules_per_round_equal": false
+  }
+ ]
+}
