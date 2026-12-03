@@ -60,8 +60,8 @@
     37
    ],
    "idle_millicores_per_round": [
-    0,
-    1
+    0.5,
+    0.6
    ],
    "rss_mib_per_round": [
     58,
@@ -77,6 +77,19 @@
     54,
     54
    ],
+   "churn_seconds_per_round": [
+    64.5,
+    64.3
+   ],
+   "churn_syncs_per_min_per_round": [
+    50,
+    50
+   ],
+   "churn_patches_per_s_per_round": [
+    19.5,
+    19.9
+   ],
+   "program_precondition_seen": 30,
    "churn_sync_p50_ms_per_round": [
     197.1,
     195.9
@@ -154,8 +167,8 @@
     129
    ],
    "idle_millicores_per_round": [
-    1,
-    1
+    0.6,
+    0.5
    ],
    "rss_mib_per_round": [
     106,
@@ -171,6 +184,19 @@
     33,
     31
    ],
+   "churn_seconds_per_round": [
+    64.7,
+    65.4
+   ],
+   "churn_syncs_per_min_per_round": [
+    31,
+    28
+   ],
+   "churn_patches_per_s_per_round": [
+    18.6,
+    19.9
+   ],
+   "program_precondition_seen": 29,
    "churn_sync_p50_ms_per_round": [
     803.3,
     872.7
@@ -248,8 +274,8 @@
     231
    ],
    "idle_millicores_per_round": [
-    1,
-    9
+    0.5,
+    8.8
    ],
    "rss_mib_per_round": [
     178,
@@ -265,6 +291,19 @@
     17,
     14
    ],
+   "churn_seconds_per_round": [
+    69.2,
+    62.6
+   ],
+   "churn_syncs_per_min_per_round": [
+    15,
+    13
+   ],
+   "churn_patches_per_s_per_round": [
+    20.0,
+    17.6
+   ],
+   "program_precondition_seen": 0,
    "churn_sync_p50_ms_per_round": [
     3208.5,
     3242.7
@@ -344,8 +383,8 @@
     30
    ],
    "idle_millicores_per_round": [
-    19,
-    20
+    19.4,
+    20.3
    ],
    "rss_mib_per_round": [
     63,
@@ -358,16 +397,29 @@
     1109
    ],
    "churn_syncs_per_round": [
-    116,
-    111
+    114,
+    108
    ],
+   "churn_seconds_per_round": [
+    61.9,
+    64.0
+   ],
+   "churn_syncs_per_min_per_round": [
+    110,
+    101
+   ],
+   "churn_patches_per_s_per_round": [
+    19.7,
+    19.0
+   ],
+   "program_precondition_seen": 30,
    "churn_sync_p50_ms_per_round": [
-    587.3,
-    641.8
+    594.8,
+    647.1
    ],
    "churn_sync_p95_ms_per_round": [
-    980.3,
-    992.1
+    981.1,
+    992.7
    ],
    "rules": {
     "iptables_save_lines": 85,
@@ -440,8 +492,8 @@
     71
    ],
    "idle_millicores_per_round": [
-    61,
-    80
+    60.6,
+    80.2
    ],
    "rss_mib_per_round": [
     103,
@@ -454,16 +506,29 @@
     1288
    ],
    "churn_syncs_per_round": [
-    43,
-    38
+    41,
+    36
    ],
+   "churn_seconds_per_round": [
+    62.2,
+    60.2
+   ],
+   "churn_syncs_per_min_per_round": [
+    40,
+    36
+   ],
+   "churn_patches_per_s_per_round": [
+    19.9,
+    19.9
+   ],
+   "program_precondition_seen": 30,
    "churn_sync_p50_ms_per_round": [
-    1511.0,
-    1568.0
+    1536.0,
+    1600.0
    ],
    "churn_sync_p95_ms_per_round": [
-    1994.3,
-    3123.2
+    1996.8,
+    3174.4
    ],
    "rules": {
     "iptables_save_lines": 85,
@@ -536,8 +601,8 @@
     122
    ],
    "idle_millicores_per_round": [
-    130,
-    159
+    130.1,
+    159.2
    ],
    "rss_mib_per_round": [
     148,
@@ -550,16 +615,29 @@
     1339
    ],
    "churn_syncs_per_round": [
-    26,
-    22
+    24,
+    19
    ],
+   "churn_seconds_per_round": [
+    70.3,
+    67.2
+   ],
+   "churn_syncs_per_min_per_round": [
+    20,
+    17
+   ],
+   "churn_patches_per_s_per_round": [
+    19.9,
+    19.9
+   ],
+   "program_precondition_seen": 23,
    "churn_sync_p50_ms_per_round": [
-    2986.7,
-    3072.0
+    3072.0,
+    3264.0
    ],
    "churn_sync_p95_ms_per_round": [
-    3985.1,
-    6690.1
+    3993.6,
+    6894.9
    ],
    "rules": {
     "iptables_save_lines": 85,
@@ -630,8 +708,8 @@
     29
    ],
    "idle_millicores_per_round": [
-    0,
-    0
+    0.2,
+    0.2
    ],
    "rss_mib_per_round": [
     60,
@@ -647,6 +725,19 @@
     61,
     61
    ],
+   "churn_seconds_per_round": [
+    65.2,
+    64.2
+   ],
+   "churn_syncs_per_min_per_round": [
+    56,
+    57
+   ],
+   "churn_patches_per_s_per_round": [
+    19.6,
+    19.9
+   ],
+   "program_precondition_seen": 30,
    "churn_sync_p50_ms_per_round": [
     88.7,
     62.5
@@ -725,8 +816,8 @@
     81
    ],
    "idle_millicores_per_round": [
-    0,
-    1
+    0.3,
+    0.7
    ],
    "rss_mib_per_round": [
     106,
@@ -742,6 +833,19 @@
     52,
     47
    ],
+   "churn_seconds_per_round": [
+    68.2,
+    62.2
+   ],
+   "churn_syncs_per_min_per_round": [
+    46,
+    45
+   ],
+   "churn_patches_per_s_per_round": [
+    19.9,
+    20.0
+   ],
+   "program_precondition_seen": 30,
    "churn_sync_p50_ms_per_round": [
     357.2,
     378.3
@@ -820,8 +924,8 @@
     138
    ],
    "idle_millicores_per_round": [
-    0,
-    0
+    0.2,
+    0.4
    ],
    "rss_mib_per_round": [
     158,
@@ -837,6 +941,19 @@
     37,
     37
    ],
+   "churn_seconds_per_round": [
+    62.1,
+    66.4
+   ],
+   "churn_syncs_per_min_per_round": [
+    36,
+    33
+   ],
+   "churn_patches_per_s_per_round": [
+    20.0,
+    18.7
+   ],
+   "program_precondition_seen": 30,
    "churn_sync_p50_ms_per_round": [
     768.0,
     775.5

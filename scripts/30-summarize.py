@@ -32,11 +32,12 @@ def mval(snap, name):
     return sum(v for k, v in snap["m"].items() if k == name or k.startswith(name + "{"))
 
 
-def hist_delta(a, b, base):
-    """Bucket deltas of a histogram between two snapshots -> [(le, count)] sorted by le."""
+def hist_delta(a, b, base, family="IPv4"):
+    """Bucket deltas of a histogram between two snapshots -> [(le, count)] sorted by le.
+    Only the given IP family: kube-proxy runs one proxier per family and the workload is IPv4."""
     out = {}
     for k, v in b["m"].items():
-        if not k.startswith(base + "_bucket"):
+        if not k.startswith(base + "_bucket") or f'ip_family="{family}"' not in k:
             continue
         le = re.search(r'le="([^"]+)"', k).group(1)
         le = float("inf") if le == "+Inf" else float(le)
@@ -160,7 +161,7 @@ def main():
                 round(proc_seconds(r["churn"]["before"], r["churn"]["after"]) / max(cg_seconds(r["churn"]["before"], r["churn"]["after"]), 1e-9), 2)
                 for r in recs]
             row["container_mib_per_round"] = [round(r["idle"]["after"]["cg"]["memory_current"] / 2**20) for r in recs]
-            row["idle_millicores_per_round"] = [round(1000 * cpu_cores(r["idle"]["before"], r["idle"]["after"])) for r in recs]
+            row["idle_millicores_per_round"] = [round(1000 * cpu_cores(r["idle"]["before"], r["idle"]["after"]), 1) for r in recs]
             row["rss_mib_per_round"] = [round(mval(r["idle"]["after"], "process_resident_memory_bytes") / 2**20) for r in recs]
             row["churn_patches"] = sum(r["churn"]["patches"] for r in recs)
             row["churn_patch_errors"] = sum(len(r["churn"]["errors"]) for r in recs)
@@ -172,6 +173,13 @@ def main():
                 p50s.append(hist_quantile(b, 0.5))
                 p95s.append(hist_quantile(b, 0.95))
             row["churn_syncs_per_round"] = syncs
+            row["churn_seconds_per_round"] = [round(r["churn"]["seconds"], 1) for r in recs]
+            row["churn_syncs_per_min_per_round"] = [round(60 * sy / r["churn"]["seconds"]) for sy, r in zip(syncs, recs)]
+            row["churn_patches_per_s_per_round"] = [round(r["churn"]["patches"] / r["churn"]["seconds"], 1) for r in recs]
+            # The endpoints trial assumes the empty Service was programmed before the endpoints were added.
+            # An early dial refused by the no-endpoints REJECT rule shows it was (ICMP rate limiting keeps that
+            # count small); no refused dial means it probably was not.
+            row["program_precondition_seen"] = sum(1 for r in recs for t in r["program"] if t["ok"] and t["refused"] > 0)
             row["churn_sync_p50_ms_per_round"] = [round(1000 * x, 1) if x is not None else None for x in p50s]
             row["churn_sync_p95_ms_per_round"] = [round(1000 * x, 1) if x is not None else None for x in p95s]
             row["rules"] = recs[0]["rules"]
@@ -202,21 +210,25 @@ def main():
     print("\n## Control plane: time from the API write until the ClusterIP answers\n")
     print("Endpoints = an existing Service gets its 3 endpoints (one change). New Service = EndpointSlice then Service "
           "(two changes). Sentinel = a new Service created right after the bulk add.\n")
-    print("| Mode | Services | endpoints idle: p50 ms | p90 ms | max ms | failed | endpoints during churn: p50 ms | max ms | failed | new Service p50 ms | max ms | failed | sentinel ms | API write p50 ms |")
-    print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    print("\"empty Service programmed first\" counts the endpoints trials in which an early dial was refused by the "
+          "no-endpoints rule, i.e. the empty Service was already programmed when the endpoints were added.\n")
+    print("| Mode | Services | endpoints idle: p50 ms | p90 ms | max ms | failed | empty Service programmed first | endpoints during churn: p50 ms | max ms | failed | new Service p50 ms | max ms | failed | sentinel ms | API write p50 ms |")
+    print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for r in summary["rows"]:
         print(f"| {r['mode']} | {r['services']:,} | {f(r['program_p50_ms'])} | {f(r['program_p90_ms'])} | {f(r['program_max_ms'])} | "
-              f"{r['program_failed']}/{r['program_trials']} | {f(r['churn_program_p50_ms'])} | {f(r['churn_program_max_ms'])} | "
+              f"{r['program_failed']}/{r['program_trials']} | {r['program_precondition_seen']}/{r['program_trials']} | {f(r['churn_program_p50_ms'])} | {f(r['churn_program_max_ms'])} | "
               f"{r['churn_program_failed']}/{r['churn_program_trials']} | {f(r['newsvc_p50_ms'])} | {f(r['newsvc_max_ms'])} | "
               f"{r['newsvc_failed']}/{r['newsvc_trials']} | {f(r['sentinel_ms_per_round'])} | {f(r['program_api_p50_ms'], 1)} |")
     print("\n## kube-proxy cost\n")
     print("CPU is the whole kube-proxy container (cgroup `cpu.stat`), which includes the iptables-restore, nft and ipset "
           "processes kube-proxy runs. \"process share\" is how much of the churn CPU kube-proxy's own `process_cpu_seconds_total` saw.\n")
-    print("| Mode | Services | idle millicores | RSS MiB | container MiB | churn millicores (20 slice updates/s) | process share | syncs in 60 s | sync p50 ms | sync p95 ms | CPU s for bulk add | bulk API s | patch errors |")
-    print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    print("Churn windows ran 60 to 70 s (the last programming trial could overrun 60 s); sync counts are per minute and "
+          "the sync histogram is the IPv4 proxier's only.\n")
+    print("| Mode | Services | idle millicores | RSS MiB | container MiB | churn millicores | churn window s | slice updates/s | process share | IPv4 syncs per minute | sync p50 ms | sync p95 ms | CPU s for bulk add | bulk API s | patch errors |")
+    print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for r in summary["rows"]:
         print(f"| {r['mode']} | {r['services']:,} | {f(r['idle_millicores_per_round'])} | {f(r['rss_mib_per_round'])} | {f(r['container_mib_per_round'])} | "
-              f"{f(r['churn_millicores_per_round'])} | {f(r['churn_process_share_per_round'], 2)} | {f(r['churn_syncs_per_round'])} | {f(r['churn_sync_p50_ms_per_round'], 1)} | "
+              f"{f(r['churn_millicores_per_round'])} | {f(r['churn_seconds_per_round'], 1)} | {f(r['churn_patches_per_s_per_round'], 1)} | {f(r['churn_process_share_per_round'], 2)} | {f(r['churn_syncs_per_min_per_round'])} | {f(r['churn_sync_p50_ms_per_round'], 1)} | "
               f"{f(r['churn_sync_p95_ms_per_round'], 1)} | {f(r['bulk_cpu_seconds_per_round'], 1)} | {f(r['bulk_api_seconds_per_round'], 1)} | {r['churn_patch_errors']} |")
     print("\n## What kube-proxy wrote on the worker (round 1)\n")
     print("| Mode | Services | iptables rules | of them KUBE-* | nft rules | nft set/map elements | IPVS virtual servers | IPVS real servers | ipset entries | kube-ipvs0 addresses | same in every round |")
