@@ -14,7 +14,7 @@ scripts/35-migrate-summary.py results/migrate-ipvs results/migrate-iptables > re
 infra/90-destroy.sh
 ```
 
-Kubernetes is removing kube-proxy's `ipvs` mode: SIG Network's post of 16 November 2026 schedules the removal for 1.40, when the `KubeProxyIPVS` feature gate turns off by default and kube-proxy refuses to start in `ipvs` mode; the code is deleted in 1.43 ([KEP-5495](https://github.com/kubernetes/enhancements/tree/master/keps/sig-network/5495-deprecate-ipvs-mode-in-kube-proxy)). This repo measures the three Linux proxy modes side by side at 1,000, 5,000 and 10,000 Services, then switches a running cluster from `ipvs` to `nftables` and back, and rehearses the 1.40 behaviour on 1.37.
+kube-proxy's `ipvs` mode is disabled by default in Kubernetes 1.40 and removed in 1.43 (SIG Network's post of 16 November 2026). Disabled by default means the `KubeProxyIPVS` feature gate turns off and kube-proxy refuses to start in `ipvs` mode unless you turn it back on; in 1.43 the code is deleted ([KEP-5495](https://github.com/kubernetes/enhancements/tree/master/keps/sig-network/5495-deprecate-ipvs-mode-in-kube-proxy)). This repo measures the three Linux proxy modes side by side at 1,000, 5,000 and 10,000 Services, then switches a running cluster from `ipvs` to `nftables` and back, and rehearses the 1.40 behaviour on 1.37.
 
 The claim and what would prove it wrong are in [CLAIM.md](CLAIM.md), written before the first run.
 
@@ -37,7 +37,7 @@ The claim and what would prove it wrong are in [CLAIM.md](CLAIM.md), written bef
 
 ## Results
 
-Post: [IPVS Is Gone in Kubernetes 1.40: iptables vs IPVS vs nftables at 1k to 10k Services, Measured](https://devops-daily.com/posts/kube-proxy-ipvs-removal-1-40-iptables-vs-ipvs-vs-nftables). Full tables: [scale runs](results/summary.md), [migration runs](results/migrate-summary.md).
+Post: [Kubernetes 1.40 Disables IPVS by Default: iptables vs IPVS vs nftables at up to 10,000 Services, Measured](https://devops-daily.com/posts/kube-proxy-ipvs-removal-1-40-iptables-vs-ipvs-vs-nftables). Full tables: [scale runs](results/summary.md), [migration runs](results/migrate-summary.md).
 
 Setup: one DigitalOcean droplet, 8 vCPU / 16 GB (shared vCPU), Ubuntu 24.04, kernel 6.8.0-149; kind v0.33.0 with `kindest/node:v1.37.0`, one control-plane node and one worker; kube-proxy defaults from kind/kubeadm. Two rounds per mode, mode order reversed in round 2, a fresh cluster per run. Medians pool both rounds.
 
